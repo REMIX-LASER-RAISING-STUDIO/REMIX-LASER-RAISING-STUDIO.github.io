@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-t="breccia.title">Breccia 安全透视 — PE 结构分析与逆向工具 | RLRS Studio</title>
+  <meta name="description" content="Breccia 角砾岩：Windows PE 结构分析、安全风险评分、反汇编与交叉引用、内置调试器、C# 反编译与 APK 静态逆向。v1.3.0 下载。" />
+  <meta name="theme-color" content="#07090f" />
+  <link rel="canonical" href="https://remix-laser-raising-studio.github.io/breccia/" />
+  <meta property="og:site_name" content="RLRS Studio" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Breccia 安全透视 — PE 结构分析与逆向工具" />
+  <meta property="og:description" content="PE 结构与风险评估、反汇编与交叉引用、内置调试器、C# 反编译与 APK 静态分析。静态标签只读，只有 DYNAMIC 会真实运行目标。" />
+  <meta property="og:url" content="https://remix-laser-raising-studio.github.io/breccia/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="/breccia/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="/breccia/icon.png" />
+  <style>html{background:#07090f}html[data-theme="light"]{background:#f4f6fb}</style>
+  <link rel="stylesheet" href="/css/style.css?v=20261219" />
+  <link rel="stylesheet" href="/css/product.css?v=20261219" />
+  <script>try{if(localStorage.getItem("rlrs-hub-theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}</script>
+  <script>try{var _l=localStorage.getItem("rlrs-site-lang");if(_l)document.documentElement.lang=_l==="en"?"en":_l==="zh-TW"?"zh-Hant":_l==="lzh"?"lzh":"zh-CN";}catch(e){}</script>
+</head>
+<body class="prod-page" data-nav="projects" data-product="breccia" data-feed="/RLRS-update/breccia.json">
+<main class="page">
+
+  <section class="prod-hero">
+    <div class="container prod-hero-in">
+      <div>
+        <div class="prod-badges">
+          <img class="prod-hero-ico" src="/breccia/icon.png" width="54" height="54" alt="Breccia 图标" />
+          <span class="pill pill-ok" data-t="breccia.hero.tag">Windows x64 · 已发布</span>
+          <span class="ver">v<span data-p-version>1.3.0</span></span>
+        </div>
+        <h1>Breccia <small data-t="pg.cn.breccia">角砾岩</small></h1>
+        <div class="prod-sub" data-t="breccia.hero.sub">PE 结构与安全透视 · 静态 / 动态逆向 · APK 静态分析</div>
+        <p class="prod-lead" data-t="breccia.hero.lead">读取 PE 文件的结构与导入导出、给出启发式风险分，需要时再反汇编、查看交叉引用或附加调试器；同一窗口还能静态分析 Android APK。默认只读文件，只有 DYNAMIC 标签会真正运行目标。</p>
+        <div class="prod-actions">
+          <a class="btn btn-primary btn-lg" href="#download">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.8 12 15.3l4.5-4.5"/><path d="M4.5 19.5h15"/></svg>
+            <span data-t="pg.dl.now">下载</span>&nbsp;v<span data-p-version>1.3.0</span>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#shots"><span data-t="pg.shots">界面截图</span></a>
+          <a class="btn btn-ghost btn-lg" href="https://github.com/BingJian-REMIX/Breccia-Windows" target="_blank" rel="noopener">
+            <span data-t="pg.src">源码仓库</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8"/><path d="M9.5 8H16v6.5"/></svg>
+          </a>
+        </div>
+        <div class="prod-credit"><span data-t="pg.credit">RLRS Studio 出品</span> · .NET 10 · WPF</div>
+      </div>
+      <figure class="prod-shot-frame">
+        <img src="/breccia/assets/ui-structure.png" width="1450" height="975" alt="Breccia STRUCTURE 标签实拍截图" />
+      </figure>
+    </div>
+    <div class="container">
+      <div class="prod-facts">
+        <div class="prod-fact"><b data-t="breccia.fact.1b">17 组</b><span data-t="breccia.fact.1s">PE 结构分组与 0–100 风险分</span></div>
+        <div class="prod-fact"><b data-t="breccia.fact.2b">5 个标签</b><span data-t="breccia.fact.2s">STRUCTURE / REVERSE / DYNAMIC / APK / WORK</span></div>
+        <div class="prod-fact"><b data-t="breccia.fact.3b">30 个</b><span data-t="breccia.fact.3s">三级分类的敏感 API 检测</span></div>
+        <div class="prod-fact"><b data-t="breccia.fact.4b">.NET 10</b><span data-t="breccia.fact.4s">WPF 多文件发布，解压即用</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-sec" id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">FEATURES</span>
+        <h2 data-t="breccia.feats.h">先看清楚，再决定要不要运行</h2>
+      </div>
+      <div class="prod-feats">
+        <div class="pcard">
+          <span class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v5c0 4.4 3.2 7.6 8 8.5 4.8-.9 8-4.1 8-8.5V7z"/><path d="M12 8v4.5"/><path d="M12 15.4h.01"/></svg></span>
+          <h3 data-t="breccia.f1.t">STRUCTURE · PE 结构与风险评分</h3>
+          <p data-t="breccia.f1.d">17 个分组：DOS / NT / Optional 头、14 个数据目录、节区表（VA / RAW / Flags / Shannon 熵）、导入 / 延迟导入 / 导出、资源与版本、重定位、调试目录与 PDB、TLS、Load Config、CLR、x64 异常表、Authenticode 与多种哈希。30 个敏感 API 分三级标红，并组合注入链特征给出 0–100 风险分。</p>
+          <div class="ptags"><span data-t="breccia.f1.g">导入 / 导出 · 节区熵 · 风险摘要</span></div>
+        </div>
+        <div class="pcard">
+          <span class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 12l5 5"/><path d="M15 7l5 5-5 5"/><path d="M13 5l-2 14"/></svg></span>
+          <h3 data-t="breccia.f2.t">REVERSE · 深度静态逆向</h3>
+          <p data-t="breccia.f2.d">入口点与函数序言反汇编（Iced）、函数清单、调用图、IAT 交叉引用、ASCII / UTF-16 字符串分类、工具链指纹、Rich 头、overlay、每节区 48 段熵图与异常项。逆向发现项会计入风险分。</p>
+          <div class="ptags"><span data-t="breccia.f2.g">反汇编 · 交叉引用 · 字符串分类</span></div>
+        </div>
+        <div class="pcard">
+          <span class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7.5v9l8-4.5z"/><circle cx="12" cy="12" r="9"/></svg></span>
+          <h3 data-t="breccia.f3.t">DYNAMIC · 内置调试器</h3>
+          <p data-t="breccia.f3.d">LAUNCH 以 DEBUG_ONLY_THIS_PROCESS 启动目标并在 OEP 下断，ATTACH 接管已有进程。支持 F9 断点、单步 / 步过、寄存器与 EFLAGS、内存导出、动态 IAT 解析，以及 x64 / WOW64 双上下文。</p>
+          <div class="ptags"><span data-t="breccia.f3.g">断点 · 单步 · 寄存器 / 内存</span></div>
+        </div>
+        <div class="pcard">
+          <span class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2"/><path d="M10 18.5h4"/><path d="M10 7h4M10 10.5h4"/></svg></span>
+          <h3 data-t="breccia.f4.t">APK · Android 包静态逆向</h3>
+          <p data-t="breccia.f4.d">自行解析 ZIP、二进制 AXML 与 DEX：包信息、Manifest、权限分级、导出组件、Intent Action、DEX 统计与抽样 Dalvik 反汇编、23 个敏感 API、v1/v2/v3 签名检测、Native 库与风险分。全程不执行 APK 内任何代码。</p>
+          <div class="ptags"><span data-t="breccia.f4.g">AXML · DEX · 权限 / 签名</span></div>
+        </div>
+        <div class="pcard">
+          <span class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h8L19 7.5V21H6.5z"/><path d="M14.5 3v4.5H19"/><path d="M10 12.5h4M10 16h4"/></svg></span>
+          <h3 data-t="breccia.f5.t">v1.3 新增：C# 反编译、样本 Diff、批量扫描</h3>
+          <p data-t="breccia.f5.d">接入 ILSpy 引擎，可把托管程序集导出为完整 .cs 源码；样本 Diff 对比两个文件的元数据、节区、发现项与逆向产物计数；目录批量扫描汇总风险；新增 WORK 标签与 EXPORT WORK 报告。</p>
+          <div class="ptags"><span data-t="breccia.f5.g">ILSpy · EXPORT CS · DIFF / BATCH</span></div>
+        </div>
+        <div class="pcard">
+          <span class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8"/><path d="M9.5 4v5.5L5.2 17a2 2 0 0 0 1.8 3h10a2 2 0 0 0 1.8-3l-4.3-7.5V4"/></svg></span>
+          <h3 data-t="breccia.f6.t">导出与操作方式</h3>
+          <p data-t="breccia.f6.d">拖拽或 Ctrl+O 打开 exe / dll / sys / apk；Ctrl+F 聚焦搜索并过滤报告树；支持复制节点子树，导出 JSON、TXT、DOT 控制流图、C# 源码与 WORK 报告。</p>
+          <div class="ptags"><span data-t="breccia.f6.g">JSON / TXT / DOT / CS · 搜索过滤</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-sec alt" id="shots">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">SCREENSHOTS</span>
+        <h2 data-t="pg.shots.h">真实界面截图</h2>
+      </div>
+      <div class="shot-grid">
+        <figure class="shot wide">
+          <img src="/breccia/assets/ui-structure.png" width="1450" height="975" alt="Breccia STRUCTURE 标签" loading="lazy" />
+          <figcaption data-t="breccia.shot1.cap">STRUCTURE：加载 notepad.exe 后的风险摘要与 PE 标识。</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="/breccia/assets/ui-reverse.png" width="1450" height="975" alt="Breccia REVERSE 标签" loading="lazy" />
+          <figcaption data-t="breccia.shot2.cap">REVERSE：函数清单、IAT 交叉引用与入口点反汇编。</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="/breccia/assets/ui-apk.png" width="1450" height="975" alt="Breccia APK 标签" loading="lazy" />
+          <figcaption data-t="breccia.shot3.cap">APK：对已签名的 APK 做静态分析，展开 Manifest 分组。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-sec" id="download">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">DOWNLOAD</span>
+        <h2 data-t="breccia.dl.head">下载 1.3.0（Windows x64）</h2>
+        <p data-t="breccia.dl.note">主下载走 CNB Release 直链，GitHub Release 作为备用镜像；版本号、下载地址与 SHA256 统一维护在 /RLRS-update/breccia.json。</p>
+      </div>
+      <div class="dl-assets" data-p-assets>
+        <div class="asset">
+          <div class="ainfo">
+            <h3>Breccia-Windows-v1.3.0-win-x64.zip<span class="atag">推荐</span></h3>
+            <p>解压后运行 Breccia.exe。框架依赖包，需安装 .NET 10 桌面运行时。</p>
+            <div class="ameta"><span>2.83 MB</span><span>SHA256 <code>1adb0b29c0f470886ce8b8b6aa0f44932261096e924c8abe69084015baf91579</code></span></div>
+          </div>
+          <div class="abtn">
+            <a class="btn btn-primary" href="https://cnb.cool/RLRS-Studio/Breccia-Windows/-/releases/download/v1.3.0/Breccia-Windows-v1.3.0-win-x64.zip" target="_blank" rel="noopener" data-t="dl.cnb">从 CNB 下载</a>
+            <a class="amirror" href="https://github.com/BingJian-REMIX/Breccia-Windows/releases/download/v1.3.0/Breccia-Windows-v1.3.0-win-x64.zip" target="_blank" rel="noopener">GitHub Release 下载 ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="dl-links">
+        <a data-p-release-cnb href="https://cnb.cool/RLRS-Studio/Breccia-Windows/-/releases" target="_blank" rel="noopener" data-t="pg.release.cnb">查看 CNB Release</a>
+        <a data-p-release-gh href="https://github.com/BingJian-REMIX/Breccia-Windows/releases/tag/v1.3.0" target="_blank" rel="noopener" data-t="pg.release.gh">查看 GitHub Release</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-sec alt" id="steps">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">STEPS</span>
+        <h2 data-t="pg.steps.h">三步开始使用</h2>
+      </div>
+      <ol class="steps">
+        <li><span data-t="breccia.steps.1">解压 Breccia-Windows-v1.3.0-win-x64.zip（保持多文件结构，不要把 exe 单独拖出来）。</span></li>
+        <li><span data-t="breccia.steps.2">确保已安装 .NET 10 桌面运行时，然后运行 Breccia.exe。</span></li>
+        <li><span data-t="breccia.steps.3">先用 STRUCTURE / REVERSE / APK 做静态分析；确认目标可信后再使用 DYNAMIC，并先阅读下面的风险提示。</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="prod-sec" id="risk">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">RISK</span>
+        <h2 data-t="breccia.risk.h">静态标签只读，DYNAMIC 会真实运行目标</h2>
+      </div>
+      <div class="notice-warn">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 2.8 19.5h18.4z"/><path d="M12 9.5v4.6"/><path d="M12 17.1h.01"/></svg><span data-t="pg.risk">风险与免责</span></h3>
+        <p><strong data-t="pg.nonpro">非专业人士请勿带着疑问启动软件。</strong></p>
+        <ul>
+          <li data-t="breccia.risk.0">DYNAMIC 标签会真实启动或附加目标进程，并在目标代码页写入断点字节。不可信样本请只放在虚拟机或快照里调试；静态标签（STRUCTURE / REVERSE / APK / WORK）不执行目标。</li>
+          <li data-t="breccia.risk.1">程序内置调试器，运行时的调用序列与进程注入 / 内存补丁工具相似，火绒等国产杀软可能拦截或结束进程。需要把 Breccia.exe 加入信任区后重新启动；这不是病毒，但调试行为本身无法去掉。自行核验可下载源码包或从仓库用 .NET 10 SDK 构建对比。</li>
+          <li data-t="breccia.risk.2">断点会临时修改目标代码页，移除断点或结束会话时还原；调试提权目标或来历不明的样本可能导致系统状态变化，请自行承担风险。</li>
+        </ul>
+        <p data-t="pg.no_warranty">软件按“现状”提供，不附带任何明示或暗示的担保；使用前请自行评估并承担风险。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-sec alt" id="limits">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">NOTES</span>
+        <h2 data-t="pg.limits.h">已知限制</h2>
+      </div>
+      <ul class="plain-list">
+        <li data-t="breccia.limits.1">仅提供 Windows 版本，没有安装包，解压即用。</li>
+        <li data-t="breccia.limits.2">DYNAMIC 调试行为会被杀软行为引擎关注，需要手动加白后才能使用调试器；静态标签不受影响。</li>
+        <li data-t="breccia.limits.3">目标声明 requireAdministrator 时不能由普通权限的 Breccia 直接 LAUNCH，需要先提权运行 Breccia，或手动启动目标后 ATTACH。</li>
+        <li data-t="breccia.limits.4">分析结果基于启发式规则，风险分只作参考，不等于样本安全或恶意的最终结论。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="prod-sec" id="requirements">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">REQUIREMENTS</span>
+        <h2 data-t="pg.req.h">运行环境与依赖</h2>
+      </div>
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <tbody>
+            <tr><th>OS</th><td data-t="breccia.req.os">Windows 10 / 11 x64</td></tr>
+            <tr><th>Runtime</th><td data-t="breccia.req.runtime">.NET 10 桌面运行时（发布包为框架依赖多文件）</td></tr>
+            <tr><th>Admin</th><td data-t="breccia.req.admin">调试要求管理员权限的目标时，需要以管理员身份运行 Breccia</td></tr>
+            <tr><th>Deps</th><td data-t="breccia.req.deps">PeNet 6.1.2、Iced 1.22.0、ICSharpCode.Decompiler、dnlib（均已随包分发）</td></tr>
+            <tr><th>Signing</th><td data-t="breccia.req.sign">发布包未做代码签名，SmartScreen 可能提示未知发布者</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-sec alt" id="feedback">
+    <div class="container">
+      <div class="fb-box">
+        <div>
+          <h3 data-t="pg.feedback">反馈与问题</h3>
+          <p data-t="pg.fb.desc">遇到问题或有改进建议，请先到 GitHub Issues 提交（优先处理），也可以使用 CNB Issues。提交时请附上版本号、系统版本、复现步骤和完整报错信息。</p>
+        </div>
+        <div class="fb-actions">
+          <a class="btn btn-primary" data-p-issues-gh href="https://github.com/BingJian-REMIX/Breccia-Windows/issues" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><path d="M8 16 16 8"/><path d="M9.5 8H16v6.5"/></svg>
+            <span data-t="pg.fb.gh">GitHub Issues（优先）</span>
+          </a>
+          <a class="btn btn-ghost" data-p-issues-cnb href="https://cnb.cool/RLRS-Studio/Breccia-Windows/-/issues" target="_blank" rel="noopener"><span data-t="pg.fb.cnb">CNB Issues</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script src="/js/pages-i18n.js?v=20261219" charset="utf-8"></script>
+<script src="/js/site-i18n.js?v=20261219" charset="utf-8"></script>
+<script src="/js/layout.js?v=20261219" charset="utf-8"></script>
+<script src="/js/product-page.js?v=20261219" charset="utf-8"></script>
+<script src="/js/seasonal.js?v=20261219" charset="utf-8"></script>
+<script src="/festival-fx.js?v=20261219" defer></script>
+</body>
+</html>

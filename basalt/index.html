@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-t="basalt.title">Basalt 玄武岩 — Windows 虚拟磁盘与镜像管理器 | RLRS Studio</title>
+  <meta name="description" content="Basalt 玄武岩：把 VHD/VHDX、VMDK、压缩包、ISO 与自解压程序统一成一棵文件树的 Windows 工具，支持内存流预览、ISO 检查与精简、单版本提取、VHDX 生成。v1.9.0 下载。" />
+  <meta name="theme-color" content="#07090f" />
+  <link rel="canonical" href="https://remix-laser-raising-studio.github.io/basalt/" />
+  <meta property="og:site_name" content="RLRS Studio" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Basalt 玄武岩 — Windows 虚拟磁盘与镜像管理器" />
+  <meta property="og:description" content="VHD/VHDX、VMDK、ZIP/7z 等压缩包与 ISO 统一浏览，内存流预览、ISO 精简与单版本提取、新建 VHDX。" />
+  <meta property="og:url" content="https://remix-laser-raising-studio.github.io/basalt/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="/basalt/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="/basalt/icon.png" />
+  <style>html{background:#07090f}html[data-theme="light"]{background:#f4f6fb}</style>
+  <link rel="stylesheet" href="/css/style.css?v=20261219" />
+  <link rel="stylesheet" href="/css/product.css?v=20261219" />
+  <script>try{if(localStorage.getItem("rlrs-hub-theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}</script>
+  <script>try{var _l=localStorage.getItem("rlrs-site-lang");if(_l)document.documentElement.lang=_l==="en"?"en":_l==="zh-TW"?"zh-Hant":_l==="lzh"?"lzh":"zh-CN";}catch(e){}</script>
+</head>
+<body class="prod-page" data-nav="projects" data-product="basalt" data-feed="/RLRS-update/basalt.json">
+<main class="page">
+
+  <section class="prod-hero">
+    <div class="container prod-hero-in">
+      <div>
+        <div class="prod-badges">
+          <img class="prod-hero-ico" src="/basalt/icon.png" width="54" height="54" alt="Basalt 图标" />
+          <span class="pill pill-ok" data-t="basalt.hero.tag">Windows x64 · 已发布</span>
+          <span class="ver">v<span data-p-version>1.9.0</span></span>
+        </div>
+        <h1>Basalt <small data-t="pg.cn.basalt">玄武岩</small></h1>
+        <div class="prod-sub" data-t="basalt.hero.sub">Windows 虚拟磁盘与归档镜像管理器 · WPF · .NET 10</div>
+        <p class="prod-lead" data-t="basalt.hero.lead">Basalt 把 VHD / VHDX、VMDK、ZIP / 7z 等压缩包、ISO 和自解压程序统一放进同一棵文件树。文件预览直接读取内存流，不把内容丢给外部程序；需要时还能精简 ISO、只提取一个 Windows 版本，或生成空白 VHDX。</p>
+        <div class="prod-actions">
+          <a class="btn btn-primary btn-lg" href="#download">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.8 12 15.3l4.5-4.5"/><path d="M4.5 19.5h15"/></svg>
+            <span data-t="pg.dl.now">下载</span>&nbsp;v<span data-p-version>1.9.0</span>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#shots"><span data-t="pg.shots">界面截图</span></a>
+          <a class="btn btn-ghost btn-lg" href="https://github.com/BingJian-REMIX/Basalt-Windows" target="_blank" rel="noopener">
+            <span data-t="pg.src">源码仓库</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8"/><path d="M9.5 8H16v6.5"/></svg>
+          </a>
+        </div>
+        <div class="prod-credit"><span data-t="pg.credit">RLRS Studio 出品</span> · .NET 10 · WPF</div>
+      </div>
+      <figure class="prod-shot-frame">
+        <img src="/basalt/assets/ui-dark.png" width="1080" height="680" alt="Basalt 暗色主题主界面截图" />
+      </figure>
+    </div>
+    <div class="container">
+      <div class="prod-facts">
+        <div class="prod-fact"><b data-t="basalt.fact.1b">3 种</b><span data-t="basalt.fact.1s">磁盘引擎：virtdisk / DiscUtils / 7-Zip</span></div>
+        <div class="prod-fact"><b data-t="basalt.fact.2b">9+</b><span data-t="basalt.fact.2s">可识别的容器格式（按魔数判断）</span></div>
+        <div class="prod-fact"><b data-t="basalt.fact.3b">v1.9.0</b><span data-t="basalt.fact.3s">首个正式发布版</span></div>
+        <div class="prod-fact"><b data-t="basalt.fact.4b">管理员</b><span data-t="basalt.fact.4s">挂载磁盘与分配盘符所需权限</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-sec" id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">FEATURES</span>
+        <h2 data-t="basalt.feats.h">像浏览文件夹一样处理磁盘镜像</h2>
+      </div>
+      <div class="prod-feats">
+        <div class="pcard">
+          <span class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span>
+          <h3 data-t="basalt.f1.t">三种磁盘引擎</h3>
+          <p data-t="basalt.f1.d">VHD / VHDX 通过系统 virtdisk 挂载并分配盘符；VMDK 用 DiscUtils 纯内存解析（支持多分片 sparse）；ZIP、7z、RAR、CAB、ISO9660/UDF、GZIP、TAR、XZ、BZIP2、Zstd、SFX 等容器交给 7-Zip 列举。VMDK 与容器只读。</p>
+          <div class="ptags"><span data-t="basalt.f1.g">VHD / VHDX · VMDK · 7-Zip</span></div>
+        </div>
+        <div class="pcard">
+          <span class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M9 13h6M12 10v6"/></svg></span>
+          <h3 data-t="basalt.f2.t">容器浏览与内部预览</h3>
+          <p data-t="basalt.f2.d">按魔数识别格式，镜像内的嵌套归档可以逐层展开再返回。文本（上限 2 MB / 5000 行）、图片、十六进制三个预览窗口，全部走 IVirtualDisk.OpenRead 内存流，不落地、不依赖文件路径。</p>
+          <div class="ptags"><span data-t="basalt.f2.g">嵌套展开 · 文本 / 图片 / 十六进制 · 内存流</span></div>
+        </div>
+        <div class="pcard">
+          <span class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a3.5 3.5 0 0 0-4.6 4.6L4 17l3 3 5.9-5.9a3.5 3.5 0 0 0 4.6-4.6l-2.2 2.2-2-2z"/></svg></span>
+          <h3 data-t="basalt.f3.t">磁盘与镜像工具</h3>
+          <p data-t="basalt.f3.d">深度清理统计并清理虚拟盘内的回收站、Windows\Temp 与 SoftwareDistribution\Download；可新建空白 VHDX（MBR/GPT + NTFS）、把 zip / 7z 转成 VHDX，或递归提取整个文件夹（带进度与取消）。</p>
+          <div class="ptags"><span data-t="basalt.f3.g">深度清理 · 新建 VHDX · 归档转 VHDX</span></div>
+        </div>
+        <div class="pcard">
+          <span class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M15.8 15.8 20.5 20.5"/><path d="M8.5 11h5M11 8.5v5"/></svg></span>
+          <h3 data-t="basalt.f4.t">ISO 检查器</h3>
+          <p data-t="basalt.f4.d">打开 ISO 后自动定位 sources 目录，读取 install.wim / install.esd 的大小与版本列表。WIM XML 位于 4–6 GB 映像的尾部，工具只随机读取元数据偏移，不把整个文件读进内存。</p>
+          <div class="ptags"><span data-t="basalt.f4.g">install.wim / install.esd · 版本列表 · 随机读取</span></div>
+        </div>
+        <div class="pcard">
+          <span class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 4 7v5c0 4.4 3.2 7.6 8 8.5 4.8-.9 8-4.1 8-8.5V7z"/><path d="M9 12.2l2.2 2.2 4-4.2"/></svg></span>
+          <h3 data-t="basalt.f5.t">一键精简 ISO</h3>
+          <p data-t="basalt.f5.d">选择保留的版本与精简项后，依次执行 wimlib apply、清理、capture，并把新 WIM 原位写回一份 ISO 副本。四阶段进度可取消；源 ISO 始终只读，不会修改。</p>
+          <div class="ptags"><span data-t="basalt.f5.g">wimlib-imagex 随包附带 · 四阶段进度 · 源 ISO 只读</span></div>
+        </div>
+        <div class="pcard">
+          <span class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5 12 3.5l8 4v9l-8 4-8-4z"/><path d="M4 7.5 12 11.5l8-4"/><path d="M12 11.5v9"/></svg></span>
+          <h3 data-t="basalt.f6.t">单版本提取与 Chert 联动</h3>
+          <p data-t="basalt.f6.d">只保留一个版本导出为唯一映像，不做任何清理。可把选中文件导出到 Chert 工作目录，或从 Basalt 启动 Chert；命令行支持静默挂载与 daemon 保活，供外部程序调用。</p>
+          <div class="ptags"><span data-t="basalt.f6.g">ISO 提取 · 在 Chert 中启动 · CLI daemon</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-sec alt" id="shots">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">SCREENSHOTS</span>
+        <h2 data-t="pg.shots.h">真实界面截图</h2>
+      </div>
+      <div class="shot-grid">
+        <figure class="shot wide">
+          <img src="/basalt/assets/ui-dark.png" width="1080" height="680" alt="Basalt 暗色主题主界面" loading="lazy" />
+          <figcaption data-t="basalt.shot1.cap">暗色主题主界面：左侧目录树，右侧文件列表，顶部为挂载、ISO 检查器与新建虚拟磁盘等工具。</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="/basalt/assets/ui-light.png" width="1080" height="680" alt="Basalt 亮色主题主界面" loading="lazy" />
+          <figcaption data-t="basalt.shot2.cap">亮色主题下的同一镜像浏览视图。</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="/basalt/assets/ui-properties.png" width="460" height="317" alt="Basalt 文件属性窗口" loading="lazy" />
+          <figcaption data-t="basalt.shot3.cap">文件 / 目录属性窗口。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-sec" id="download">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">DOWNLOAD</span>
+        <h2 data-t="basalt.dl.head">下载 1.9.0（Windows x64）</h2>
+        <p data-t="basalt.dl.note">主下载走 CNB Release 直链，GitHub Release 作为备用镜像；版本号、下载地址与 SHA256 统一维护在 /RLRS-update/basalt.json。</p>
+      </div>
+      <div class="dl-assets" data-p-assets>
+        <div class="asset">
+          <div class="ainfo">
+            <h3>Basalt-Windows-v1.9.0-win-x64.zip<span class="atag">推荐</span></h3>
+            <p>解压即用。框架依赖包，需安装 .NET 10 桌面运行时与 7-Zip；wimlib-imagex 1.14.5 已随包附带在 tools/wimlib-x64/。</p>
+            <div class="ameta"><span>1.55 MB</span><span>SHA256 <code>30655d497d5ca1741f631a1fccc70aabea8c3f9de65cd7abbeeedc6029d3b0ec</code></span></div>
+          </div>
+          <div class="abtn">
+            <a class="btn btn-primary" href="https://cnb.cool/RLRS-Studio/Basalt-Windows/-/releases/download/v1.9.0/Basalt-Windows-v1.9.0-win-x64.zip" target="_blank" rel="noopener" data-t="dl.cnb">从 CNB 下载</a>
+            <a class="amirror" href="https://github.com/BingJian-REMIX/Basalt-Windows/releases/download/v1.9.0/Basalt-Windows-v1.9.0-win-x64.zip" target="_blank" rel="noopener">GitHub Release 下载 ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="dl-links">
+        <a data-p-release-cnb href="https://cnb.cool/RLRS-Studio/Basalt-Windows/-/releases" target="_blank" rel="noopener" data-t="pg.release.cnb">查看 CNB Release</a>
+        <a data-p-release-gh href="https://github.com/BingJian-REMIX/Basalt-Windows/releases/tag/v1.9.0" target="_blank" rel="noopener" data-t="pg.release.gh">查看 GitHub Release</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-sec alt" id="steps">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">STEPS</span>
+        <h2 data-t="pg.steps.h">三步开始使用</h2>
+      </div>
+      <ol class="steps">
+        <li><span data-t="basalt.steps.1">解压 Basalt-Windows-v1.9.0-win-x64.zip 到任意目录。</span></li>
+        <li><span data-t="basalt.steps.2">确保已安装 .NET 10 桌面运行时与 7-Zip（wimlib-imagex 已随包附带）。</span></li>
+        <li><span data-t="basalt.steps.3">右键 Basalt.exe，选择“以管理员身份运行”（或在 UAC 提示中允许）。</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="prod-sec" id="risk">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">RISK</span>
+        <h2 data-t="basalt.risk.h">涉及真实磁盘与镜像的操作，请先读这里</h2>
+      </div>
+      <div class="notice-warn">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 2.8 19.5h18.4z"/><path d="M12 9.5v4.6"/><path d="M12 17.1h.01"/></svg><span data-t="pg.risk">风险与免责</span></h3>
+        <p><strong data-t="pg.nonpro">非专业人士请勿带着疑问启动软件。</strong></p>
+        <ul>
+          <li data-t="basalt.risk.1">Basalt 需要管理员权限，会挂载虚拟磁盘并分配盘符。深度清理会真实删除所选虚拟盘内的文件，操作前请确认盘符与目录，重要数据先备份。</li>
+          <li data-t="basalt.risk.2">一键精简与单版本提取会读取大体积 ISO、写入大量临时文件并生成新的 ISO 副本。请预留足够磁盘空间；不要在磁盘空间不足或来源不明的镜像上操作。</li>
+        </ul>
+        <p data-t="pg.no_warranty">软件按“现状”提供，不附带任何明示或暗示的担保；使用前请自行评估并承担风险。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-sec alt" id="limits">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">NOTES</span>
+        <h2 data-t="pg.limits.h">已知限制</h2>
+      </div>
+      <ul class="plain-list">
+        <li data-t="basalt.limits.1">ext4 等不受支持的文件系统只显示分区结构，无法读取内容。</li>
+        <li data-t="basalt.limits.2">输出 ISO 的逻辑大小与源 ISO 相同，节省的是 NTFS 稀疏占用，不是资源管理器里显示的文件大小。</li>
+        <li data-t="basalt.limits.3">install.esd 的 LZMS 压缩 XML 不解析，只显示文件清单。</li>
+        <li data-t="basalt.limits.4">仅提供 Windows 版本；VMDK 与容器只能只读浏览，不能写回。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="prod-sec" id="requirements">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">REQUIREMENTS</span>
+        <h2 data-t="pg.req.h">运行环境与依赖</h2>
+      </div>
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <tbody>
+            <tr><th>OS</th><td data-t="basalt.req.os">Windows 10 / 11 x64（WPF + virtdisk API，仅 Windows）</td></tr>
+            <tr><th>Admin</th><td data-t="basalt.req.admin">管理员权限（app.manifest 声明 requireAdministrator）</td></tr>
+            <tr><th>Runtime</th><td data-t="basalt.req.runtime">.NET 10 桌面运行时（当前发布包为框架依赖）</td></tr>
+            <tr><th>7-Zip</th><td data-t="basalt.req.7z">7-Zip 命令行（按固定路径探测后回退 PATH）</td></tr>
+            <tr><th>wimlib</th><td data-t="basalt.req.wimlib">wimlib-imagex 1.14.5，已随包附带于 tools/wimlib-x64/（GPLv3+ / libwim LGPL）</td></tr>
+            <tr><th>Space</th><td data-t="basalt.req.space">精简磁盘空间：5.34 GiB 的 Win11 ISO 实测预估约需 27 GB 临时空间，完整精简约 11–13 分钟</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-sec alt" id="feedback">
+    <div class="container">
+      <div class="fb-box">
+        <div>
+          <h3 data-t="pg.feedback">反馈与问题</h3>
+          <p data-t="pg.fb.desc">遇到问题或有改进建议，请先到 GitHub Issues 提交（优先处理），也可以使用 CNB Issues。提交时请附上版本号、系统版本、复现步骤和完整报错信息。</p>
+        </div>
+        <div class="fb-actions">
+          <a class="btn btn-primary" data-p-issues-gh href="https://github.com/BingJian-REMIX/Basalt-Windows/issues" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><path d="M8 16 16 8"/><path d="M9.5 8H16v6.5"/></svg>
+            <span data-t="pg.fb.gh">GitHub Issues（优先）</span>
+          </a>
+          <a class="btn btn-ghost" data-p-issues-cnb href="https://cnb.cool/RLRS-Studio/Basalt-Windows/-/issues" target="_blank" rel="noopener"><span data-t="pg.fb.cnb">CNB Issues</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script src="/js/pages-i18n.js?v=20261219" charset="utf-8"></script>
+<script src="/js/site-i18n.js?v=20261219" charset="utf-8"></script>
+<script src="/js/layout.js?v=20261219" charset="utf-8"></script>
+<script src="/js/product-page.js?v=20261219" charset="utf-8"></script>
+<script src="/js/seasonal.js?v=20261219" charset="utf-8"></script>
+<script src="/festival-fx.js?v=20261219" defer></script>
+</body>
+</html>

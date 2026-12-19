@@ -23,7 +23,7 @@
         <option value="en">English</option>
         <option value="lzh">文言文</option>
       </select>
-      <a href="https://chert-launcher.github.io" target="_blank" rel="noopener" class="btn btn-primary nav-get">
+      <a href="/chert/" class="btn btn-primary nav-get">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10"/><path d="M8 10.5 12 14.5l4-4"/><path d="M4.5 19.5h15"/></svg>
         <span data-t="nav.get">获取燧石</span></a>
     </div>
@@ -36,7 +36,10 @@
         <p data-t="foot.tag">把想法，做成真正好用的工具。</p>
       </div>
       <nav><b data-t="foot.p">产品</b>
-        <a href="https://chert-launcher.github.io" data-t="foot.p1">燧石启动器</a>
+        <a href="/chert/" data-t="foot.p1">燧石启动器</a>
+        <a href="/basalt/" data-t="foot.p5">Basalt 虚拟磁盘</a>
+        <a href="/breccia/" data-t="foot.p6">Breccia 安全透视</a>
+        <a href="/stratic/" data-t="foot.p7">Stratic 地层</a>
         <a href="/sr/" data-t="foot.p2">崩铁工具集</a>
         <a href="/hub/" data-t="foot.p4">极客专栏</a>
         <a href="/join/" data-t="foot.p3">极客基地</a>

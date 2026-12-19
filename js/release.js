@@ -1,4 +1,4 @@
-/* 从 chert-upgrade/latest.json 注入版本号：消灭 HTML 硬编码 */
+/* 从 RLRS-update/latest.json 注入版本号：消灭 HTML 硬编码 */
 (function(){
   function fill(wpf){
     if(!wpf) return;
@@ -11,7 +11,7 @@
   function boot(){
     SI18N.vars={ver:"2.5.6",stage:SI18N.lang==="zh"?"公测":"Beta",runtime:".NET 10",year:new Date().getFullYear()};
     SI18N.apply();
-    fetch("/chert-upgrade/latest.json",{cache:"no-cache"})
+    fetch("/RLRS-update/latest.json",{cache:"no-cache"})
       .then(r=>r.ok?r.json():null).then(j=>fill(j&&j.wpf)).catch(()=>{});
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",boot); else boot();

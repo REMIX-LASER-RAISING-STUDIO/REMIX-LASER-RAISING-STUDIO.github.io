@@ -3,10 +3,10 @@
 ## 覆盖关系
 【覆盖】css/style.css、index.html、chert/index.html、chert/wpf/index.html、chert/android/index.html
 【新增】changelog/、404.html、_headers、launcher/config.json、js/site-i18n.js、js/layout.js、js/embers.js、js/seasonal.js、js/release.js
-【保留勿动】js/i18n.js（旧页面 /sr/ /join/ 仍在用）、js/download.js、js/particles.js、favicon.svg、robots.txt、sitemap.xml、BingSiteAuth.xml、chert-upgrade/、chert/wpf/ui-preview.html、join/、sr/
+【保留勿动】js/i18n.js（旧页面 /sr/ /join/ 仍在用）、js/download.js、js/particles.js、favicon.svg、robots.txt、sitemap.xml、BingSiteAuth.xml、chert-upgrade/（datapack-conflict-rules.json 仍被客户端读取）、chert/wpf/ui-preview.html、join/、sr/
 
 ## 本次解决的问题
-1. 版本号零硬编码：全部页面从 chert-upgrade/latest.json 注入（release.js / changelog 内联脚本）
+1. 版本号零硬编码：全部页面从 /RLRS-update/latest.json 注入（release.js / changelog 内联脚本）；chert-launcher.github.io 已停用并入本站
 2. .NET 8/10 不一致：统一输出 .NET 10（release.js 中 runtime 字段，唯一修改点）
 3. 品牌统一：RLRS Studio · REMIX 激越工作室
 4. 新增 changelog 页（download.js 注释里的待办）
@@ -29,3 +29,11 @@
 - 语言切换：新页面用 site-i18n.js（键 rlrs-site-lang），旧页面用 i18n.js，两者暂不同步，过渡期可接受
 - /sr/、/join/ 仍是旧版式，视觉略不统一，下次迭代再重构
 - sitemap.xml 建议加入 /changelog/
+
+## 2026-12-19 产品官网上线（/chert/ /basalt/ /breccia/ /stratic/）
+- 统一更新源：/RLRS-update/latest.json（Chert，含 wpf/linux/android）、basalt.json、breccia.json、stratic.json；下载主源 CNB Release 直链，GitHub Release 作为备用镜像。
+- 新增页面：/basalt/、/breccia/、/stratic/；/chert/ 重写为正式产品页（1:1 预览保留在 /chert/preview.html）。
+- 新增资源：css/product.css、js/product-page.js、js/pages-i18n.js（简体中文 + English；由 site-i18n.js 合并）、各产品目录下 icon/favicon 与 assets 截图。
+- 导航与页脚全部回到本站（/chert/ 等），不再引用 chert-launcher.github.io；首页产品卡链接到对应产品页。
+- 每页包含风险与免责、已知限制、环境要求与双端反馈（GitHub Issues 优先，CNB Issues 备用）。
+- 缓存版本号统一更新为 ?v=20261219。

@@ -1,0 +1,38 @@
+{
+  "product": "Basalt",
+  "version": "1.9.0",
+  "tag": "v1.9.0",
+  "channel": "stable",
+  "releaseDate": "2026-12-19",
+  "cnbRepo": "https://cnb.cool/RLRS-Studio/Basalt-Windows",
+  "githubRepo": "https://github.com/BingJian-REMIX/Basalt-Windows",
+  "releasePage": {
+    "cnb": "https://cnb.cool/RLRS-Studio/Basalt-Windows/-/releases",
+    "github": "https://github.com/BingJian-REMIX/Basalt-Windows/releases/tag/v1.9.0"
+  },
+  "issues": {
+    "github": "https://github.com/BingJian-REMIX/Basalt-Windows/issues",
+    "cnb": "https://cnb.cool/RLRS-Studio/Basalt-Windows/-/issues"
+  },
+  "assets": [
+    {
+      "name": "Basalt-Windows-v1.9.0-win-x64.zip",
+      "cnbUrl": "https://cnb.cool/RLRS-Studio/Basalt-Windows/-/releases/download/v1.9.0/Basalt-Windows-v1.9.0-win-x64.zip",
+      "githubUrl": "https://github.com/BingJian-REMIX/Basalt-Windows/releases/download/v1.9.0/Basalt-Windows-v1.9.0-win-x64.zip",
+      "size": 1624082,
+      "sha256": "30655d497d5ca1741f631a1fccc70aabea8c3f9de65cd7abbeeedc6029d3b0ec",
+      "title": {
+        "zh": "Windows x64 主程序包",
+        "en": "Windows x64 package"
+      },
+      "note": {
+        "zh": "解压即用。框架依赖包，需安装 .NET 10 桌面运行时与 7-Zip；wimlib-imagex 1.14.5 已随包附带在 tools/wimlib-x64/。",
+        "en": "Unzip and run. Framework-dependent: requires .NET 10 Desktop Runtime and 7-Zip. wimlib-imagex 1.14.5 is bundled under tools/wimlib-x64/."
+      },
+      "tag": {
+        "zh": "推荐",
+        "en": "Recommended"
+      }
+    }
+  ]
+}

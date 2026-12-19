@@ -1,14 +1,14 @@
 /*
  * 燧石启动器 · 直链下载
  * 下载按钮点击后读取升级源 latest.json，直接拉取对应平台的发布包地址并下载，
- * 不再跳转到 releases 页面。升级源路径：/chert-upgrade/latest.json（同源，无跨域问题）。
+ * 不再跳转到 releases 页面。升级源路径：/RLRS-update/latest.json（同源，无跨域问题）。
  * 按钮写法：
  *   <a href="<回退直链>" data-download data-platform="wpf" data-variant="full">下载</a>
  *   data-variant="light" 走 lightDownloadUrl（轻量版）
  */
 (function () {
   'use strict';
-  var FEED = '/chert-upgrade/latest.json';
+  var FEED = '/RLRS-update/latest.json';
   var cache = null;
   var loaded = false;
 

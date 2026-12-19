@@ -1,0 +1,38 @@
+{
+  "product": "Stratic",
+  "version": "0.7.0",
+  "tag": "v0.7.0",
+  "channel": "stable",
+  "releaseDate": "2026-12-19",
+  "cnbRepo": "https://cnb.cool/RLRS-Studio/Stratic-CLI",
+  "githubRepo": "https://github.com/BingJian-REMIX/Stratic-CLI",
+  "releasePage": {
+    "cnb": "https://cnb.cool/RLRS-Studio/Stratic-CLI/-/releases",
+    "github": "https://github.com/BingJian-REMIX/Stratic-CLI/releases/tag/v0.7.0"
+  },
+  "issues": {
+    "github": "https://github.com/BingJian-REMIX/Stratic-CLI/issues",
+    "cnb": "https://cnb.cool/RLRS-Studio/Stratic-CLI/-/issues"
+  },
+  "assets": [
+    {
+      "name": "stratic-v0.7.0-windows-x86_64.exe",
+      "cnbUrl": "https://cnb.cool/RLRS-Studio/Stratic-CLI/-/releases/download/v0.7.0/stratic-v0.7.0-windows-x86_64.exe",
+      "githubUrl": "https://github.com/BingJian-REMIX/Stratic-CLI/releases/download/v0.7.0/stratic-v0.7.0-windows-x86_64.exe",
+      "size": 7766528,
+      "sha256": "2a87a4f3fd9b518a4f215987448f638b3258872ba30c8ca0cc5a61404bfa8493",
+      "title": {
+        "zh": "Windows x86_64 单文件可执行程序",
+        "en": "Windows x86_64 single executable"
+      },
+      "note": {
+        "zh": "release + strip 构建，命令行工具 stratic，包含 start / status / ui / backup 四个子命令。",
+        "en": "Release + strip build of the stratic CLI with start / status / ui / backup subcommands."
+      },
+      "tag": {
+        "zh": "推荐",
+        "en": "Recommended"
+      }
+    }
+  ]
+}

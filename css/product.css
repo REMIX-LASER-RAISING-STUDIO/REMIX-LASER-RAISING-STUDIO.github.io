@@ -1,0 +1,144 @@
+/* ============================================================
+   RLRS Studio · 产品落地页通用样式（/chert/ /basalt/ /breccia/ /stratic/）
+   仅使用 style.css 的主题变量，亮/暗主题自动跟随 html[data-theme]
+   ============================================================ */
+
+.pill-ok{background:rgba(52,211,153,.12);color:#34d399;border-color:rgba(52,211,153,.28)}
+
+.prod-hero{padding:56px 0 34px}
+.prod-hero-in{display:grid;grid-template-columns:1.02fr .98fr;gap:46px;align-items:center}
+.prod-badges{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.prod-hero-ico{width:54px;height:54px;border-radius:14px;border:1px solid var(--line);background:var(--card-strong);object-fit:cover}
+.prod-hero h1{font-size:clamp(30px,4vw,46px);line-height:1.12;letter-spacing:-.015em;margin:0 0 10px}
+.prod-sub{color:var(--text-2);font-size:15.5px;margin-bottom:14px}
+.prod-lead{color:var(--text-2);font-size:16px;line-height:1.78;max-width:36em}
+.prod-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.prod-credit{margin-top:16px;font-size:12.5px;color:var(--text-3);font-family:var(--mono)}
+.prod-shot-frame{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card-strong);box-shadow:0 26px 60px rgba(0,0,0,.35)}
+.prod-shot-frame img{display:block;width:100%;height:auto}
+.prod-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:30px}
+.prod-fact{border:1px solid var(--line);background:var(--card-strong);border-radius:12px;padding:14px 16px}
+.prod-fact b{display:block;font-size:19px;font-family:var(--mono);color:var(--text);line-height:1.25;margin-bottom:3px}
+.prod-fact span{font-size:12.5px;color:var(--text-3);line-height:1.5;display:block}
+.prod-subnav{display:flex;gap:6px;flex-wrap:wrap;margin-top:26px}
+.prod-subnav a{font-size:13px;padding:5px 11px;border-radius:8px;color:var(--text-2);border:1px solid var(--line);transition:.15s}
+.prod-subnav a:hover{color:var(--accent);border-color:var(--accent)}
+
+.prod-sec{padding:46px 0}
+.prod-sec.alt{background:rgba(14,17,24,.55);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.prod-sec .section-head{margin-bottom:30px}
+
+/* 风险提示 */
+.notice-warn{border:1px solid rgba(251,146,60,.4);background:rgba(251,146,60,.08);border-radius:14px;padding:18px 22px}
+.notice-warn h3{display:flex;align-items:center;gap:8px;font-size:15px;color:#fbbf24;margin-bottom:8px}
+.notice-warn h3 svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.notice-warn p{font-size:13.8px;line-height:1.78;color:var(--text-2)}
+.notice-warn p+p{margin-top:8px}
+.notice-warn ul{padding-left:18px;display:grid;gap:6px;margin-top:6px}
+.notice-warn li{font-size:13.8px;line-height:1.75;color:var(--text-2)}
+.notice-warn strong{color:var(--text)}
+.notice-warn code{font-family:var(--mono);font-size:12.5px;background:var(--bg-2);border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--text)}
+
+/* 特性卡片 */
+.prod-feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pcard{background:var(--card-strong);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:9px;transition:transform .2s,border-color .2s}
+.pcard:hover{transform:translateY(-2px);border-color:rgba(79,140,255,.38)}
+.pcard .pico{width:38px;height:38px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.pcard .pico svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pcard h3{font-size:16px;font-weight:650;letter-spacing:-.01em}
+.pcard p{font-size:13.8px;line-height:1.72;color:var(--text-2)}
+.pcard .ptags{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px;padding-top:6px}
+.pcard .ptags span{font-size:11.5px;font-family:var(--mono);color:var(--text-3);border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+
+/* 截图 */
+.shot-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.prod-page .shot-grid .shot{margin:0;background:var(--card-strong)}
+.prod-page .shot-grid .shot.wide{grid-column:1/-1}
+.prod-page .shot img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;display:block;border-bottom:1px solid var(--line);background:#0b0d12}
+.prod-page .shot figcaption{padding:11px 14px;font-size:13px;color:var(--text-2);line-height:1.6}
+
+/* 下载资产 */
+.dl-assets{display:grid;gap:14px}
+.asset{border:1px solid var(--line);border-radius:14px;background:var(--card-strong);padding:20px 22px;display:grid;grid-template-columns:1fr auto;gap:14px 22px;align-items:center}
+.asset h3{font-size:16.5px;font-weight:650;display:flex;align-items:center;gap:8px;flex-wrap:wrap;line-height:1.4}
+.asset .atag{font-size:11px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 9px;font-family:var(--mono);white-space:nowrap}
+.asset p{font-size:13.5px;color:var(--text-2);margin-top:5px;line-height:1.65}
+.asset .ameta{font-family:var(--mono);font-size:12px;color:var(--text-3);margin-top:9px;word-break:break-all;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.asset .ameta code{font-family:var(--mono);font-size:12px;color:var(--text-2)}
+.asset .abtn{display:flex;flex-direction:column;gap:8px;align-items:stretch;min-width:190px}
+.asset .abtn .btn{justify-content:center;white-space:nowrap}
+.asset .amirror{font-size:12.5px;text-align:center;color:var(--text-2);transition:color .15s}
+.asset .amirror:hover{color:var(--accent)}
+.copy-btn{border:1px solid var(--line);background:var(--bg-2);color:var(--text-2);font-size:11px;border-radius:6px;padding:1px 7px;cursor:pointer;font-family:var(--mono);transition:.15s}
+.copy-btn:hover{color:var(--accent);border-color:var(--accent)}
+.dl-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:16px;font-size:13.5px}
+.dl-links a{color:var(--accent)}
+.dl-links a:hover{text-decoration:underline}
+
+/* 步骤 / 列表 / 表格 / 代码 */
+.steps{counter-reset:step;display:grid;gap:12px}
+.steps li{list-style:none;display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--text-2);line-height:1.72}
+.steps li::before{counter-increment:step;content:counter(step);flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-family:var(--mono);font-size:12.5px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+.steps li strong{color:var(--text)}
+.plain-list{display:grid;gap:8px;padding-left:19px;color:var(--text-2);font-size:14px;line-height:1.75}
+.plain-list strong{color:var(--text)}
+.plain-list code,.inline-code{font-family:var(--mono);font-size:12.5px;background:var(--bg-2);border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--text)}
+
+.spec-table-wrap{border:1px solid var(--line);border-radius:12px;overflow:auto}
+.spec-table{width:100%;border-collapse:collapse;min-width:520px}
+.spec-table th,.spec-table td{text-align:left;padding:11px 15px;font-size:13.8px;vertical-align:top}
+.spec-table tr+tr th,.spec-table tr+tr td{border-top:1px solid var(--line)}
+.spec-table th{width:30%;color:var(--text-3);font-weight:600;background:var(--bg-2);white-space:nowrap}
+.spec-table td{color:var(--text-2);line-height:1.7}
+
+.codeblock{background:#0b0e14;border:1px solid var(--line);border-radius:12px;padding:15px 18px;overflow:auto;font-family:var(--mono);font-size:12.8px;line-height:1.8;color:#c9d2e0;white-space:pre}
+html[data-theme="light"] .codeblock{background:#141922;color:#d5deec}
+
+/* 反馈 */
+.fb-box{display:grid;grid-template-columns:1fr auto;gap:16px 22px;align-items:center;border:1px solid var(--line);border-radius:14px;background:var(--card-strong);padding:22px 24px}
+.fb-box h3{font-size:16.5px;margin-bottom:5px}
+.fb-box p{font-size:13.6px;color:var(--text-2);line-height:1.7;max-width:60ch}
+.fb-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* 两栏布局辅助 */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+
+@media (max-width:900px){
+  .prod-hero{padding:36px 0 24px}
+  .prod-hero-in{grid-template-columns:1fr;gap:30px}
+  .prod-facts{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px}
+  .prod-feats{grid-template-columns:1fr}
+  .shot-grid{grid-template-columns:1fr}
+  .asset{grid-template-columns:1fr}
+  .asset .abtn{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;min-width:0}
+  .asset .abtn .btn{flex:1 1 180px}
+  .asset .amirror{flex:1 1 100%;text-align:left}
+  .fb-box{grid-template-columns:1fr}
+  .two-col{grid-template-columns:1fr}
+  .prod-sec{padding:36px 0}
+}
+@media (max-width:560px){
+  .prod-actions .btn{justify-content:center;flex:1 1 100%}
+  .prod-hero h1{font-size:30px}
+  .prod-fact b{font-size:17px}
+}
+
+/* 标题里的中文名 / 小型标记 */
+.prod-hero h1 small{font-size:.42em;font-weight:500;color:var(--text-3);margin-left:.4em;letter-spacing:.02em;vertical-align:middle;font-family:var(--mono)}
+.prod-hero h1 small:empty{display:none}
+.prod-badges .ver{font-size:11.5px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--text-2);background:var(--bg-2);font-family:var(--mono)}
+
+/* 交互预览 iframe / 长代码块 */
+.preview-frame{width:100%;height:660px;border:0;display:block;background:#0b0d12}
+.codeblock.wrap{white-space:pre-wrap;word-break:break-word;max-height:480px;overflow:auto}
+.usage-cap{font-size:13.5px;color:var(--text-2);margin:16px 0 8px}
+.md-body[data-p-changelog]{max-height:520px;overflow:auto;padding-right:6px;font-size:14.5px}
+.md-body[data-p-changelog] > :first-child{margin-top:0}
+
+@media (max-width:700px){
+  .preview-frame{height:440px}
+}
+.prod-actions .btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.dl-note-warn{font-size:13.2px;line-height:1.65;color:#fbbf24;border:1px solid rgba(251,146,60,.35);background:rgba(251,146,60,.08);border-radius:10px;padding:10px 14px;margin:0}
+html[data-theme="light"] .dl-note-warn{color:#a16207;background:rgba(180,120,0,.08);border-color:rgba(180,120,0,.25)}

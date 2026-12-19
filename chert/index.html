@@ -1,33 +1,276 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0a0c10">
-  <link rel="icon" href="/favicon.ico" type="image/x-icon" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <style>/* 关键兜底：样式表加载/命中缓存前也保证底色正确 */
-html{background:#07090f}html[data-theme="light"]{background:#f4f6fb}</style>
-  <link rel="stylesheet" href="/css/style.css?v=20261121c">
-  <title>燧石启动器下载已迁移 · RLRS Studio</title>
-  <meta name="description" content="燧石启动器的下载与安装包已迁移到独立的启动器官网（chert-launcher.github.io）。">
-<script>/* 主题记忆：与 RLRS Hub 共用同一键，跨页不跳色 */
-try{if(localStorage.getItem("rlrs-hub-theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-t="chert.title">Chert 燧石启动器 — Minecraft 启动器 | RLRS Studio</title>
+  <meta name="description" content="燧石启动器（Chert Launcher）：C# / WPF 编写的 Minecraft 启动器，支持版本安装、崩溃分析、下载中心、Mod 管理、HUD 叠加与 P2P 联机。Windows x64 2.6.0 下载。" />
+  <meta name="theme-color" content="#07090f" />
+  <link rel="canonical" href="https://remix-laser-raising-studio.github.io/chert/" />
+  <meta property="og:site_name" content="RLRS Studio" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Chert 燧石启动器 — Minecraft 启动器" />
+  <meta property="og:description" content="版本安装、崩溃分析与非破坏性修复、下载中心、Mod 管理、20+ 工具箱、HUD 叠加与 P2P 联机。Windows x64 2.6.0 下载。" />
+  <meta property="og:url" content="https://remix-laser-raising-studio.github.io/chert/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="/chert/icon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/chert/icon.png" />
+  <style>html{background:#07090f}html[data-theme="light"]{background:#f4f6fb}</style>
+  <link rel="stylesheet" href="/css/style.css?v=20261219" />
+  <link rel="stylesheet" href="/css/product.css?v=20261219" />
+  <script>try{if(localStorage.getItem("rlrs-hub-theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}</script>
+  <script>try{var _l=localStorage.getItem("rlrs-site-lang");if(_l)document.documentElement.lang=_l==="en"?"en":_l==="zh-TW"?"zh-Hant":_l==="lzh"?"lzh":"zh-CN";}catch(e){}</script>
 </head>
-<body data-nav="download">
-  <main class="page">
-    <section class="hero"><div class="container" style="text-align:center;padding:96px 0 84px">
-      <div class="section-head" style="margin:0 auto 34px;max-width:680px">
-        <span class="kicker">DOWNLOAD</span>
-        <h2 data-t="hub.chert.t"></h2>
-        <p data-t="hub.chert.d"></p>
+<body class="prod-page" data-nav="projects" data-product="chert" data-feed="/RLRS-update/latest.json">
+<main class="page">
+
+  <section class="prod-hero">
+    <div class="container prod-hero-in">
+      <div>
+        <div class="prod-badges">
+          <img class="prod-hero-ico" src="/chert/icon.png" width="54" height="54" alt="Chert Launcher 图标" />
+          <span class="pill pill-ok" data-t="chert.hero.tag">Windows x64 · 已发布</span>
+          <span class="ver">v<span data-p-version>2.6.0</span></span>
+        </div>
+        <h1>Chert <small data-t="pg.cn.chert">燧石启动器</small></h1>
+        <div class="prod-sub" data-t="chert.hero.sub">Minecraft 启动器 · C# / WPF / .NET 10 · 开源</div>
+        <p class="prod-lead" data-t="chert.hero.lead">燧石启动器负责版本安装、启动、崩溃分析、下载、Mod 管理和 20 多个工具箱面板。图形界面与命令行工具放在同一套发布包里，解压即用。</p>
+        <div class="prod-actions">
+          <a class="btn btn-primary btn-lg" href="#download">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.8 12 15.3l4.5-4.5"/><path d="M4.5 19.5h15"/></svg>
+            <span data-t="pg.dl.now">下载</span>&nbsp;v<span data-p-version>2.6.0</span>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="/chert/preview.html" target="_blank" rel="noopener">
+            <span data-t="chert.act.preview">界面预览</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8"/><path d="M9.5 8H16v6.5"/></svg>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#changelog"><span data-t="chert.act.changelog">更新日志</span></a>
+          <a class="btn btn-ghost btn-lg" href="https://github.com/BingJian-REMIX/Chert-WPF" target="_blank" rel="noopener">
+            <span data-t="chert.act.source">源码仓库</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8"/><path d="M9.5 8H16v6.5"/></svg>
+          </a>
+        </div>
+        <div class="prod-credit"><span data-t="chert.credit">RLRS Studio 出品</span> · Apache-2.0<br /><span data-t="chert.merged">原独立站点 chert-launcher.github.io 已停止使用，内容与更新源全部并入本站。</span></div>
       </div>
-      <a href="https://chert-launcher.github.io" target="_blank" rel="noopener" class="btn btn-primary btn-lg" data-t="vid.cta"></a>
-      <p style="margin-top:22px;color:var(--text-3);font-size:13px"><a href="/" style="color:var(--accent)">← 返回工作室首页</a></p>
-    </div></section>
-  </main>
-  <script src="/js/site-i18n.js?v=20261121c" charset="utf-8"></script>
-  <script src="/js/layout.js?v=20261121c" charset="utf-8"></script>
-<script src="/festival-fx.js?v=20261121c" defer></script>
+      <figure class="prod-shot-frame">
+        <img src="/chert/assets/ui-preview.png" width="1160" height="764" alt="Chert Launcher 游戏页界面预览截图" />
+      </figure>
+    </div>
+    <div class="container">
+      <div class="prod-facts">
+        <div class="prod-fact"><b data-t="chert.fact.1b">6 个</b><span data-t="chert.fact.1s">发布包：GUI / CLI × 自包含 / 轻量</span></div>
+        <div class="prod-fact"><b data-t="chert.fact.2b">20+</b><span data-t="chert.fact.2s">内置工具箱面板</span></div>
+        <div class="prod-fact"><b data-t="chert.fact.3b">Apache-2.0</b><span data-t="chert.fact.3s">开源许可，源码公开可查</span></div>
+        <div class="prod-fact"><b data-t="chert.fact.4b">4 套</b><span data-t="chert.fact.4s">界面布局：standard / android / glass / dynamic</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-sec" id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">FEATURES</span>
+        <h2 data-t="chert.feats.h">从安装到联机，一个启动器覆盖全流程</h2>
+      </div>
+      <div class="prod-feats">
+        <div class="pcard">
+          <span class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17"/><path d="M7 7h.01M10 7h.01"/><path d="M8 14.5h8"/></svg></span>
+          <h3 data-t="chert.f1.t">版本安装与启动</h3>
+          <p data-t="chert.f1.d">支持原版、Fabric、Forge、Quilt、NeoForge 安装；自动匹配 Java 版本（≥21 等）；启动前做存档兼容性检测与降级，并带有启动预热。</p>
+          <div class="ptags"><span data-t="chert.f1.g">原版 · Fabric / Forge / Quilt / NeoForge · Java 匹配</span></div>
+        </div>
+        <div class="pcard">
+          <span class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 4 7v5c0 4.4 3.2 7.6 8 8.5 4.8-.9 8-4.1 8-8.5V7z"/><path d="M9 12.2l2.2 2.2 4-4.2"/></svg></span>
+          <h3 data-t="chert.f2.t">崩溃分析与非破坏性修复</h3>
+          <p data-t="chert.f2.d">识别崩溃日志里的异常，针对内存、Java、缺失库、资源包与光影给出修复；策略可选始终、询问或拒绝，不会擅自改动存档。</p>
+          <div class="ptags"><span data-t="chert.f2.g">崩溃报告 · 三档修复策略 · 资源包 / 光影</span></div>
+        </div>
+        <div class="pcard">
+          <span class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.8 12 15.3l4.5-4.5"/><path d="M4.5 19.5h15"/></svg></span>
+          <h3 data-t="chert.f3.t">下载中心与 Mod 管理</h3>
+          <p data-t="chert.f3.d">Modrinth 搜索，按版本与加载器过滤；BMCLAPI 镜像优先，失败回退官方源；内置下载队列与断点续传。Mod 支持元数据、依赖检查、更新检查与卸载。</p>
+          <div class="ptags"><span data-t="chert.f3.g">Modrinth · BMCLAPI 镜像 · 断点续传</span></div>
+        </div>
+        <div class="pcard">
+          <span class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg></span>
+          <h3 data-t="chert.f4.t">20+ 工具箱面板</h3>
+          <p data-t="chert.f4.d">日志、版本列表与版本设置、存档管理、截图管理、性能监控、网络诊断、备份管理、NBT 编辑、数据包冲突检测、3D 皮肤编辑器、挂机工作流等。</p>
+          <div class="ptags"><span data-t="chert.f4.g">存档 / 截图管理 · NBT 编辑 · 3D 皮肤</span></div>
+        </div>
+        <div class="pcard">
+          <span class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="11" rx="2"/><path d="M8 19.5h8"/><path d="M12 15.5v4"/></svg></span>
+          <h3 data-t="chert.f5.t">界面与 HUD 叠加</h3>
+          <p data-t="chert.f5.d">暗 / 亮主题、主题色与字体缩放；四套独立界面布局（standard / android / glass / dynamic）。独立 HUD 窗口显示 FPS、内存、CPU、GPU 与延迟，并跟随游戏窗口。</p>
+          <div class="ptags"><span data-t="chert.f5.g">四套布局 · HUD 跟随 · 暗亮主题</span></div>
+        </div>
+        <div class="pcard">
+          <span class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="17" r="2.2"/><circle cx="19" cy="17" r="2.2"/><circle cx="12" cy="13" r="2.6"/><path d="M12 7.2v3.2M10.3 14.6 6.7 16.5M13.7 14.6l3.6 1.9"/></svg></span>
+          <h3 data-t="chert.f6.t">联机、账号与自动更新</h3>
+          <p data-t="chert.f6.d">离线 / Microsoft / Authlib-Injector 多账号切换；局域网与 P2P 直连联机（配对码配对，无需公网服务器）；内置自动更新器读取 /RLRS-update/latest.json。</p>
+          <div class="ptags"><span data-t="chert.f6.g">P2P 联机 · 多账号 · 自动更新</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-sec alt" id="preview">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">PREVIEW</span>
+        <h2 data-t="pg.preview">1:1 界面预览</h2>
+        <p data-t="chert.shot1.cap">1:1 界面预览（preview.html）：可以在浏览器里切换侧边栏、下载中心与设置页。</p>
+      </div>
+      <div class="prod-shot-frame">
+        <iframe class="preview-frame" src="/chert/preview.html" title="Chert Launcher 1:1 界面预览" loading="lazy"></iframe>
+      </div>
+      <div class="dl-links">
+        <a href="/chert/preview.html" target="_blank" rel="noopener"><span data-t="chert.act.preview">界面预览</span> ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-sec" id="download">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">DOWNLOAD</span>
+        <h2 data-t="chert.dl.head">下载 2.6.0（Windows x64）</h2>
+        <p data-t="chert.dl.note">解压即用，无需安装。CNB Release v2.6.0 目前尚未上传安装包，因此下载按钮暂以 GitHub Release 为先；版本号、下载地址与说明统一维护在 /RLRS-update/latest.json，CNB 补传资产后会自动恢复 CNB 优先。</p>
+      </div>
+      <div class="dl-assets" data-p-assets>
+        <p class="dl-note-warn" data-t="dl.cnbmiss">CNB Release v2.6.0 暂未上传安装包，补传后恢复 CNB 优先；当前请先使用 GitHub Release。</p>
+        <div class="asset">
+          <div class="ainfo">
+            <h3>Chert-Launcher-2.6.0-win-x64.zip<span class="atag">推荐</span></h3>
+            <p>GUI + CLI 合体 · 自包含：图形界面与命令行工具都在压缩包里，已内置 .NET 10 运行时。</p>
+            <div class="ameta"><span>≈ 131 MB</span></div>
+          </div>
+          <div class="abtn">
+            <a class="btn btn-primary" href="https://github.com/BingJian-REMIX/Chert-WPF/releases/download/v2.6.0/Chert-Launcher-2.6.0-win-x64.zip" target="_blank" rel="noopener" data-t="dl.github">GitHub Release 下载</a>
+            <a class="amirror" href="https://cnb.cool/RLRS-Studio/Chert-WPF/-/releases" target="_blank" rel="noopener">查看 CNB Release ↗</a>
+          </div>
+        </div>
+        <div class="asset">
+          <div class="ainfo">
+            <h3>Chert-Light-2.6.0-win-x64.zip</h3>
+            <p>GUI + CLI 合体 · 轻量：不带运行时，需要系统已安装 .NET 10 桌面运行时。</p>
+            <div class="ameta"><span>≈ 3.3 MB</span></div>
+          </div>
+          <div class="abtn">
+            <a class="btn btn-primary" href="https://github.com/BingJian-REMIX/Chert-WPF/releases/download/v2.6.0/Chert-Light-2.6.0-win-x64.zip" target="_blank" rel="noopener" data-t="dl.github">GitHub Release 下载</a>
+            <a class="amirror" href="https://cnb.cool/RLRS-Studio/Chert-WPF/-/releases" target="_blank" rel="noopener">查看 CNB Release ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="dl-links">
+        <a data-p-release-cnb href="https://cnb.cool/RLRS-Studio/Chert-WPF/-/releases" target="_blank" rel="noopener" data-t="pg.release.cnb">查看 CNB Release</a>
+        <a data-p-release-gh href="https://github.com/BingJian-REMIX/Chert-WPF/releases/tag/v2.6.0" target="_blank" rel="noopener" data-t="pg.release.gh">查看 GitHub Release</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-sec alt" id="changelog">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">CHANGELOG</span>
+        <h2 data-t="chert.log.title">2.6.0 更新说明</h2>
+        <p data-t="chert.log.note">以下内容来自统一更新源 RLRS-update/latest.json 的 wpf.changelog 字段。</p>
+      </div>
+      <div class="md-body" data-p-changelog>
+        <p>正在读取 /RLRS-update/latest.json 中的发布说明；如果长时间没有显示，请前往 <a href="/changelog/">更新日志页</a> 或 GitHub Releases 查看。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-sec" id="steps">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">STEPS</span>
+        <h2 data-t="pg.steps.h">三步开始使用</h2>
+      </div>
+      <ol class="steps">
+        <li><span data-t="chert.steps.1">下载并解压对应压缩包。自包含合体包约 125 MB，轻量包约 3 MB。</span></li>
+        <li><span data-t="chert.steps.2">进入解压出的 chert launcher 目录，运行 chert launcher.exe（图形界面）或 chert.exe（命令行）。</span></li>
+        <li><span data-t="chert.steps.3">轻量包需要本机已安装 .NET 10 桌面运行时；自包含包不需要额外运行时。</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="prod-sec alt" id="risk">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">RISK</span>
+        <h2 data-t="chert.risk.h">先了解它会做什么，再决定是否运行</h2>
+      </div>
+      <div class="notice-warn">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 2.8 19.5h18.4z"/><path d="M12 9.5v4.6"/><path d="M12 17.1h.01"/></svg><span data-t="pg.risk">风险与免责</span></h3>
+        <p><strong data-t="pg.nonpro">非专业人士请勿带着疑问启动软件。</strong></p>
+        <ul>
+          <li data-t="chert.risk.1">启动器会下载 Minecraft 版本文件、Mod 与资源，并启动本机 Java 进程；下载地址来自 Mojang、Modrinth、BMCLAPI 等第三方服务，请确认网络来源可信。</li>
+          <li data-t="chert.risk.2">自动更新会下载新包并替换程序目录内的文件；升级前建议自行备份配置和存档。</li>
+        </ul>
+        <p data-t="pg.no_warranty">软件按“现状”提供，不附带任何明示或暗示的担保；使用前请自行评估并承担风险。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-sec" id="limits">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">NOTES</span>
+        <h2 data-t="pg.limits.h">已知限制</h2>
+      </div>
+      <ul class="plain-list">
+        <li data-t="chert.limits.1">只发布 Windows x64 的 GUI 与 CLI 包；Linux 端虽共享核心但未在更新源推送，Android 端在独立重写，均暂无下载。</li>
+        <li data-t="chert.limits.2">在线音乐、AI 助手等依赖第三方接口的功能，可能因上游改动而失效。</li>
+        <li data-t="chert.limits.3">需要自备 Minecraft 账号；启动器不提供账号出租，也不绕过正版验证。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="prod-sec alt" id="requirements">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">REQUIREMENTS</span>
+        <h2 data-t="pg.req.h">运行环境与依赖</h2>
+      </div>
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <tbody>
+            <tr><th>OS</th><td data-t="chert.req.os">Windows 10 / 11 x64（WPF）</td></tr>
+            <tr><th>Runtime</th><td data-t="chert.req.runtime">.NET 10 桌面运行时（仅轻量包；自包含包已内置）</td></tr>
+            <tr><th>Update</th><td data-t="chert.req.update">自动更新源：/RLRS-update/latest.json（与本页共用同一份数据）</td></tr>
+            <tr><th>License</th><td data-t="chert.req.license">Apache License 2.0（源码仓库内附 LICENSE）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-sec" id="feedback">
+    <div class="container">
+      <div class="fb-box">
+        <div>
+          <h3 data-t="pg.feedback">反馈与问题</h3>
+          <p data-t="pg.fb.desc">遇到问题或有改进建议，请先到 GitHub Issues 提交（优先处理），也可以使用 CNB Issues。提交时请附上版本号、系统版本、复现步骤和完整报错信息。</p>
+        </div>
+        <div class="fb-actions">
+          <a class="btn btn-primary" href="https://github.com/BingJian-REMIX/Chert-WPF/issues" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><path d="M8 16 16 8"/><path d="M9.5 8H16v6.5"/></svg>
+            <span data-t="pg.fb.gh">GitHub Issues（优先）</span>
+          </a>
+          <a class="btn btn-ghost" href="https://cnb.cool/RLRS-Studio/Chert-WPF/-/issues" target="_blank" rel="noopener"><span data-t="pg.fb.cnb">CNB Issues</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script src="/js/pages-i18n.js?v=20261219" charset="utf-8"></script>
+<script src="/js/site-i18n.js?v=20261219" charset="utf-8"></script>
+<script src="/js/layout.js?v=20261219" charset="utf-8"></script>
+<script src="/js/md-renderer.js?v=20261219" charset="utf-8"></script>
+<script src="/js/product-page.js?v=20261219" charset="utf-8"></script>
+<script src="/js/seasonal.js?v=20261219" charset="utf-8"></script>
+<script src="/festival-fx.js?v=20261219" defer></script>
 </body>
 </html>

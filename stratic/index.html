@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-t="stratic.title">Stratic 地层 — Git 自动同步引擎 | RLRS Studio</title>
+  <meta name="description" content="Stratic 地层：监听 Git 仓库并按策略自动 add / commit / push 的命令行工具，支持多仓库配置、本地只读看板与 Alist 断点续传备份。v0.7.0 下载。" />
+  <meta name="theme-color" content="#07090f" />
+  <link rel="canonical" href="https://remix-laser-raising-studio.github.io/stratic/" />
+  <meta property="og:site_name" content="RLRS Studio" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Stratic 地层 — Git 自动同步引擎" />
+  <meta property="og:description" content="Windows x86_64 单文件命令行工具：三种同步策略、多仓库配置、本地只读看板与 Alist 备份。" />
+  <meta property="og:url" content="https://remix-laser-raising-studio.github.io/stratic/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="/stratic/icon.svg" />
+  <style>html{background:#07090f}html[data-theme="light"]{background:#f4f6fb}</style>
+  <link rel="stylesheet" href="/css/style.css?v=20261219" />
+  <link rel="stylesheet" href="/css/product.css?v=20261219" />
+  <script>try{if(localStorage.getItem("rlrs-hub-theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}</script>
+  <script>try{var _l=localStorage.getItem("rlrs-site-lang");if(_l)document.documentElement.lang=_l==="en"?"en":_l==="zh-TW"?"zh-Hant":_l==="lzh"?"lzh":"zh-CN";}catch(e){}</script>
+</head>
+<body class="prod-page" data-nav="projects" data-product="stratic" data-feed="/RLRS-update/stratic.json">
+<main class="page">
+
+  <section class="prod-hero">
+    <div class="container prod-hero-in">
+      <div>
+        <div class="prod-badges">
+          <img class="prod-hero-ico" src="/stratic/icon.svg" width="54" height="54" alt="Stratic 图标" />
+          <span class="pill pill-ok" data-t="stratic.hero.tag">Windows x64 · 已发布</span>
+          <span class="ver">v<span data-p-version>0.7.0</span></span>
+        </div>
+        <h1>Stratic <small data-t="pg.cn.stratic">地层</small></h1>
+        <div class="prod-sub" data-t="stratic.hero.sub">Git 自动同步引擎 · 命令行 + 本地看板 · Rust</div>
+        <p class="prod-lead" data-t="stratic.hero.lead">Stratic 监听 Git 仓库工作区的文件变动，按 immediate / delay / never 三种策略自动 add → commit → push；也能把文件或整个目录树备份到 Alist，目录备份支持任务级断点续跑。一个 7.4 MB 的单文件 exe，不依赖运行时。</p>
+        <div class="prod-actions">
+          <a class="btn btn-primary btn-lg" href="#download">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.8 12 15.3l4.5-4.5"/><path d="M4.5 19.5h15"/></svg>
+            <span data-t="pg.dl.now">下载</span>&nbsp;v<span data-p-version>0.7.0</span>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#features"><span data-t="pg.features">功能</span></a>
+          <a class="btn btn-ghost btn-lg" href="https://github.com/BingJian-REMIX/Stratic-CLI" target="_blank" rel="noopener">
+            <span data-t="pg.src">源码仓库</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8"/><path d="M9.5 8H16v6.5"/></svg>
+          </a>
+        </div>
+        <div class="prod-credit"><span data-t="pg.credit">RLRS Studio 出品</span> · Rust · MIT/Apache 开源（见仓库）</div>
+      </div>
+      <figure class="prod-shot-frame">
+        <img src="/stratic/assets/ui-dashboard.png" width="960" height="600" alt="Stratic 本地看板实拍截图" />
+      </figure>
+    </div>
+    <div class="container">
+      <div class="prod-facts">
+        <div class="prod-fact"><b data-t="stratic.fact.1b">3 种</b><span data-t="stratic.fact.1s">同步策略：immediate / delay / never</span></div>
+        <div class="prod-fact"><b data-t="stratic.fact.2b">4 个子命令</b><span data-t="stratic.fact.2s">start / status / ui / backup</span></div>
+        <div class="prod-fact"><b data-t="stratic.fact.3b">7.4 MB</b><span data-t="stratic.fact.3s">单文件 exe，无需安装运行时</span></div>
+        <div class="prod-fact"><b data-t="stratic.fact.4b">123 项</b><span data-t="stratic.fact.4s">核心库 59 + CLI 64 项测试通过</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-sec" id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">FEATURES</span>
+        <h2 data-t="stratic.feats.h">你只管写，提交与备份交给它</h2>
+      </div>
+      <div class="prod-feats">
+        <div class="pcard">
+          <span class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.2V13l2.6 1.6"/><path d="M9.5 3.5h5"/></svg></span>
+          <h3 data-t="stratic.f1.t">三种同步策略</h3>
+          <p data-t="stratic.f1.d">immediate：变动后等 2 秒静默窗口再同步，合并一次保存产生的多个事件。delay：默认 10 分钟倒计时，有新变动就重置，等你停手再提交。never：完全不碰 git，只记录待提交文件数并每 10 秒提醒一次。</p>
+          <div class="ptags"><span data-t="stratic.f1.g">immediate · delay（默认 10m）· never</span></div>
+        </div>
+        <div class="pcard">
+          <span class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9"/><circle cx="16" cy="7" r="2.4"/><path d="M11 17h9"/><circle cx="8" cy="17" r="2.4"/><path d="M4 7v10"/></svg></span>
+          <h3 data-t="stratic.f2.t">多仓库配置与热重载</h3>
+          <p data-t="stratic.f2.d">~/.stratic/config.yml（或 .yaml / .toml）支持 defaults 缺省与每仓独立配置：strategy、delay_time、exclude_dirs、branch、remote、commit_message 模板、include_patterns / exclude_patterns。配置改动后重建仓库列表，不用重启进程。</p>
+          <div class="ptags"><span data-t="stratic.f2.g">YAML / TOML · 每仓独立策略 · 热重载</span></div>
+        </div>
+        <div class="pcard">
+          <span class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="13" rx="2"/><path d="M7 20.5h10"/><path d="M7.5 9h4M7.5 12.5h7"/></svg></span>
+          <h3 data-t="stratic.f3.t">status 与本地看板</h3>
+          <p data-t="stratic.f3.d">stratic status 查看进程、心跳、策略、倒计时与上次同步；--json 供脚本读取，--watch 原地刷新。stratic ui 在 127.0.0.1 起一个只读看板，显示大环倒计时、待提交数、流程指示与上次备份汇总。</p>
+          <div class="ptags"><span data-t="stratic.f3.g">status --json / --watch · ui --port</span></div>
+        </div>
+        <div class="pcard">
+          <span class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17.5a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4 4 0 0 1-.5 8z"/><path d="M12 12v6"/><path d="M9.5 14.5 12 12l2.5 2.5"/></svg></span>
+          <h3 data-t="stratic.f4.t">Alist 备份与续传</h3>
+          <p data-t="stratic.f4.d">stratic backup --local &lt;文件|目录&gt; --remote &lt;目录&gt; 通过 PUT /api/fs/put 流式上传；冲突策略 skip（默认）/ overwrite / rename。任务级断点续传会在成功后逐项落盘，重跑自动跳过已完成项；--reset-resume 强制全量。</p>
+          <div class="ptags"><span data-t="stratic.f4.g">Alist PUT · skip / overwrite / rename · 任务级续传</span></div>
+        </div>
+        <div class="pcard">
+          <span class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 8 4.5 12l4 4"/><path d="M15.5 8l4 4-4 4"/><path d="M13.5 5.5l-3 13"/></svg></span>
+          <h3 data-t="stratic.f5.t">提交模板与过滤</h3>
+          <p data-t="stratic.f5.d">提交信息模板支持 {repo}、{date}、{time}、{iso}、{timestamp} 五个占位符；默认排除 .git、bin、obj，.git 永远排除以免自循环；.gitignore 仍然生效；include / exclude 正则可按相对路径筛选。</p>
+          <div class="ptags"><span data-t="stratic.f5.g">模板占位符 · 默认排除 · 正则筛选</span></div>
+        </div>
+        <div class="pcard">
+          <span class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h8L19 7.5V21H6.5z"/><path d="M14.5 3v4.5H19"/><path d="M9.5 12h5M9.5 15.5h5"/></svg></span>
+          <h3 data-t="stratic.f6.t">状态文件与旧名兼容</h3>
+          <p data-t="stratic.f6.d">~/.stratic/state.json 每 5 秒心跳，原子写入；~/.stratic/last-backup.json 记录最近一次备份统计。兼容 AETHER_HOME、旧目录 ~/.aether 与 AETHER_ALIST_URL / TOKEN 回退，迁移只需 mv ~/.aether ~/.stratic。</p>
+          <div class="ptags"><span data-t="stratic.f6.g">state.json · last-backup.json · AETHER 兼容</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-sec alt" id="download">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">DOWNLOAD</span>
+        <h2 data-t="stratic.dl.head">下载 0.7.0（Windows x86_64）</h2>
+        <p data-t="stratic.dl.note">主下载走 CNB Release 直链，GitHub Release 作为备用镜像；版本号、下载地址与 SHA256 统一维护在 /RLRS-update/stratic.json。</p>
+      </div>
+      <div class="dl-assets" data-p-assets>
+        <div class="asset">
+          <div class="ainfo">
+            <h3>stratic-v0.7.0-windows-x86_64.exe<span class="atag">推荐</span></h3>
+            <p>release + strip 构建，命令行工具 stratic，包含 start / status / ui / backup 四个子命令。</p>
+            <div class="ameta"><span>7.41 MB</span><span>SHA256 <code>2a87a4f3fd9b518a4f215987448f638b3258872ba30c8ca0cc5a61404bfa8493</code></span></div>
+          </div>
+          <div class="abtn">
+            <a class="btn btn-primary" href="https://cnb.cool/RLRS-Studio/Stratic-CLI/-/releases/download/v0.7.0/stratic-v0.7.0-windows-x86_64.exe" target="_blank" rel="noopener" data-t="dl.cnb">从 CNB 下载</a>
+            <a class="amirror" href="https://github.com/BingJian-REMIX/Stratic-CLI/releases/download/v0.7.0/stratic-v0.7.0-windows-x86_64.exe" target="_blank" rel="noopener">GitHub Release 下载 ↗</a>
+          </div>
+        </div>
+      </div>
+      <p class="usage-cap" data-t="stratic.verify.label">校验下载文件：</p>
+      <pre class="codeblock">certutil -hashfile stratic-v0.7.0-windows-x86_64.exe SHA256</pre>
+      <div class="dl-links">
+        <a data-p-release-cnb href="https://cnb.cool/RLRS-Studio/Stratic-CLI/-/releases" target="_blank" rel="noopener" data-t="pg.release.cnb">查看 CNB Release</a>
+        <a data-p-release-gh href="https://github.com/BingJian-REMIX/Stratic-CLI/releases/tag/v0.7.0" target="_blank" rel="noopener" data-t="pg.release.gh">查看 GitHub Release</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-sec" id="steps">
+    <div class="container two-col">
+      <div>
+        <div class="section-head">
+          <span class="kicker">STEPS</span>
+          <h2 data-t="pg.steps.h">三步开始使用</h2>
+        </div>
+        <ol class="steps">
+          <li><span data-t="stratic.steps.1">下载 stratic-v0.7.0-windows-x86_64.exe，放到 PATH 中的任意目录。</span></li>
+          <li><span data-t="stratic.steps.2">在一个测试仓库里先试运行：stratic start --path D:\repo --strategy delay --delay 10m。</span></li>
+          <li><span data-t="stratic.steps.3">确认行为符合预期后，再写 ~/.stratic/config.yml 管理正式仓库，或用 stratic ui 查看看板。</span></li>
+        </ol>
+      </div>
+      <div>
+        <p class="usage-cap" data-t="stratic.usage.title">常用命令</p>
+        <pre class="codeblock">stratic start --path D:\repo --strategy delay --delay 10m
+stratic status --json
+stratic status --watch
+stratic ui --port 7878
+stratic backup --local D:\notes --remote backup/notes</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-sec alt" id="risk">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">RISK</span>
+        <h2 data-t="stratic.risk.h">它会自动提交并推送你的改动</h2>
+      </div>
+      <div class="notice-warn">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 2.8 19.5h18.4z"/><path d="M12 9.5v4.6"/><path d="M12 17.1h.01"/></svg><span data-t="pg.risk">风险与免责</span></h3>
+        <p><strong data-t="pg.nonpro">非专业人士请勿带着疑问启动软件。</strong></p>
+        <ul>
+          <li data-t="stratic.risk.1">Stratic 在满足策略条件时会自动执行 git add / commit / push，把工作区改动提交并推送到当前分支的上游远端。配置错误可能产生你不想提交的提交或推送，请先在测试仓库或新分支试跑，确认 path 与 strategy 正确。</li>
+          <li data-t="stratic.risk.2">backup 会把本地文件上传到你指定的 Alist 地址；overwrite 策略会改写云端同名文件，rename 会在本地另存一份带时间戳的副本。请确认远端目录与冲突策略，重要数据保留独立备份。</li>
+        </ul>
+        <p data-t="pg.no_warranty">软件按“现状”提供，不附带任何明示或暗示的担保；使用前请自行评估并承担风险。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-sec" id="limits">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">NOTES</span>
+        <h2 data-t="pg.limits.h">已知限制</h2>
+      </div>
+      <ul class="plain-list">
+        <li data-t="stratic.limits.1">看板只读：不能暂停、切换策略或立即触发；无鉴权，只监听 127.0.0.1；没有托盘图标。</li>
+        <li data-t="stratic.limits.2">没有系统服务或开机自启，需要前台运行 stratic start，或由你自己的计划任务 / 守护进程托管。</li>
+        <li data-t="stratic.limits.3">没有通知通道（邮件 / Webhook / 桌面通知）；冲突与失败只写日志和看板。</li>
+        <li data-t="stratic.limits.4">Alist 单文件备份中断后需要整文件重传（接口为整文件 PUT，无法字节级续传）；目录模式有任务级续传。</li>
+        <li data-t="stratic.limits.5">不支持 Git LFS 指针特殊处理，也不支持一个仓库同时推多个 remote；--path 模式下不监听配置文件改动。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="prod-sec alt" id="requirements">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">REQUIREMENTS</span>
+        <h2 data-t="pg.req.h">运行环境与依赖</h2>
+      </div>
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <tbody>
+            <tr><th>OS</th><td data-t="stratic.req.os">Windows x86_64（官方仅发布该单文件 exe；其它平台可从源码用 Rust 构建）</td></tr>
+            <tr><th>git</th><td data-t="stratic.req.git">git 在 PATH 中，仓库已配置好远端与提交身份 / 凭据</td></tr>
+            <tr><th>Rust</th><td data-t="stratic.req.rust">源码构建需 Rust ≥ 1.88；运行成品不需要 Rust</td></tr>
+            <tr><th>TLS</th><td data-t="stratic.req.tls">HTTPS 备份使用系统 TLS（Windows SChannel）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-sec" id="feedback">
+    <div class="container">
+      <div class="fb-box">
+        <div>
+          <h3 data-t="pg.feedback">反馈与问题</h3>
+          <p data-t="pg.fb.desc">遇到问题或有改进建议，请先到 GitHub Issues 提交（优先处理），也可以使用 CNB Issues。提交时请附上版本号、系统版本、复现步骤和完整报错信息。</p>
+        </div>
+        <div class="fb-actions">
+          <a class="btn btn-primary" data-p-issues-gh href="https://github.com/BingJian-REMIX/Stratic-CLI/issues" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><path d="M8 16 16 8"/><path d="M9.5 8H16v6.5"/></svg>
+            <span data-t="pg.fb.gh">GitHub Issues（优先）</span>
+          </a>
+          <a class="btn btn-ghost" data-p-issues-cnb href="https://cnb.cool/RLRS-Studio/Stratic-CLI/-/issues" target="_blank" rel="noopener"><span data-t="pg.fb.cnb">CNB Issues</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script src="/js/pages-i18n.js?v=20261219" charset="utf-8"></script>
+<script src="/js/site-i18n.js?v=20261219" charset="utf-8"></script>
+<script src="/js/layout.js?v=20261219" charset="utf-8"></script>
+<script src="/js/product-page.js?v=20261219" charset="utf-8"></script>
+<script src="/js/seasonal.js?v=20261219" charset="utf-8"></script>
+<script src="/festival-fx.js?v=20261219" defer></script>
+</body>
+</html>
