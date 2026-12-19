@@ -49,3 +49,10 @@
 - Agate 0.7 正式发布（v0.7 Release，2026-12-20）：Release 资产 com.agate.app-Signed.apk（71.70 MB，SHA256 d320be57…cc85，Android v2+v3 签名 CN=Agate）与 AAB、分离式 CMS 签名 com.agate.app-Signed.apk.sig（SHA256 b2f7b3ab…cec3a，CN=RLRS-Studio）、RLRS-Studio.cer、Agate-v0.7-SHA256.txt；分离签名与校验文件补充上传到 CNB 与 GitHub Release（两边各 5 个资产，哈希一致）。
 - /agate/ 改为已发布下载页：hero 徽标「Android · 已发布」、主按钮下载 v0.7、接入 product-page.js 并新增 RLRS-update/agate.json（5 个资产，CNB 主下载 + GitHub 镜像）；新增下载 / 校验 / 三步安装区（静态兜底 + JS 渲染），风险、限制、环境表同步（x86_64 缺 libgit2、覆盖安装需同签名、暂无自动更新）。
 - 首页 Agate 卡片 pill-ok「已发布 · 0.7」，四语 home.agate.tag 修正（此前 en/zh-TW 语言错位）与 ad.s 跑马灯「Agate 移动端 0.7 已发布」；ai-assistant 状态与「下载」条目同步；全部页面资源版本号 ?v=20261220b→?v=20261220c；pages-i18n 重新生成（337 键）。
+
+## 2026-12-20 Geode 早期开发产品页
+- 新增 `/geode/`（Geode 晶洞 · 开发者浏览器，标记「Windows · 早期开发」v0.2.0）：hero 状态面板（复用 .term）、4 项事实、6 张功能卡、架构与引擎适配（BrowserEngine trait / WebView2 / WKWebView / WebKitGTK / CEF OSR 骨架 + 子 webview 权限隔离）、已实现 / 尚未实现双栏进度、已知限制、风险与免责、运行环境与依赖表、内部开发与构建命令、反馈。页面无下载入口，无 product-page.js / feed。
+- 图标取 Geode 真实应用图标 `geode/icon.png`（256×256，源 `geode/Geode-dev-browser/src-tauri/icons/128x128@2x.png`）；不伪造截图。
+- 首页 Geode 卡片改为 `<a href="/geode/">`，pill-beta「早期开发」，四语 home.geode.t/tag/d 同步（en 标签原为错位的「核心開發」已修正为 Early development；zh-TW 原为 Core development）；四语 ad.s 跑马灯「Geode 开发者浏览器 0.2.0 早期开发」；页脚新增 foot.p9（Geode 浏览器/Geode Browser/Geode 瀏覽器/Geode 之瀏）与 layout.js 链接；hub.geode.tag 同步。
+- ai-assistant.js：geode 条目改为真实已实现/未实现与「状态：早期开发。产品页：/geode/」，下载汇总加入 Geode 暂未开放下载。
+- `gen_pages_i18n.py` 新增 83 项 geode.* 与 pg.cn.geode（晶洞），pages-i18n.js 重生成（421 键）；sitemap.xml 增加 /geode/（priority 0.7）；product.css 补 `.notice-warn ul+p` 间距；全部页面资源版本号 ?v=20261220c→?v=20261220d。

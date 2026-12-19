@@ -44,7 +44,7 @@ const KnowledgeBase = {
   'agate': `Agate（玛瑙，旧称 Pebble）是移动端文件管理器，深度集成 Git 能力。\n\n你可以在手机上直接浏览、修改并提交仓库，不必回到电脑前。它还支持动态 Web 服务器、压缩包与 Markdown 预览和内置的 Diff 视图。\n\n状态：v0.7 已发布（Android arm64-v8a，需 Android 7.0+）；APK、分离式 CMS 签名与 SHA256 在 /agate/ 页面下载。`,
   'pebble': `Pebble 是 Agate（玛瑙）移动端文件管理器的旧称，现已更名。\n\n功能不变：手机上直接浏览、修改并提交 Git 仓库，内置 Diff 视图。`,
   '玛瑙': `Agate（玛瑙）是我们的移动端效率工具。\n\n它结合了 Git 引擎和文件管理，让你能在 Android 设备上直接进行代码审阅、Diff 查看和提交。完全契合我们“随时随地极客”的理念。`,
-  'geode': `Geode（晶洞）是一款基于 Rust 的极简开发者浏览器。\n\n规划中的特性：本地预览服务器、开发网站纯净模式（自动去广告与追踪脚本）。\n\n状态：概念规划中。`,
+  'geode': `Geode（晶洞）是一款基于 Rust + Tauri 2 的开发者浏览器，目前处于 0.2.0 早期开发（仅内部构建，暂未公开发布）。\n\n已实现：多标签外壳与会话恢复、内嵌子 WebView 与权限隔离、Dev Panel（导航日志 / JS 控制台 / 引擎信息）、fetch/XHR 请求日志、HTTP/SOCKS5 代理、Hosts 覆盖与忽略证书错误（Windows）、历史、下载与设置页。\n\n尚未实现：CEF OSR 真实渲染管线、完整的请求拦截与 MITM 证书注入。\n\n状态：早期开发。产品页：/geode/`,
   'lithic': `Lithic（石器）是本地凭证密钥保险库。\n\n集中管理令牌、密码与密钥，本地加密存储，杜绝明文泄露。\n\n状态：概念规划中。`,
   'magnetite': `Magnetite（磁铁矿）是媒体处理管线。\n\n转码、压缩与格式归一，把杂乱的音视频素材整理成规范资产。\n\n状态：概念规划中。`,
   'rhyolite': `Rhyolite（流纹岩）是隔离运行环境沙盒。\n\n让可疑程序在受控沙盒中执行，与宿主系统互不干扰，用完即焚。\n\n状态：概念规划中。`,
@@ -63,7 +63,7 @@ const KnowledgeBase = {
   'commit': `Stratic（同步核心）的智能 Commit 机制非常人性化。\n\n一旦触发自动提交，底层的 \`PushStrategyManager\` 会生成统一的 Commit Message：\n\`Stratic Auto-Sync\`\n\n配合文件系统监听（FileSystemWatcher），即使你连续保存 100 次，也只会产生一次干净的提交记录。`,
 
   // ==================== 10. 基础闲聊与兜底 ====================
-  '下载': `下载渠道汇总：\n\n• Chert 燧石启动器 → /chert/（2.5.6）\n• Agate 玛瑙（Android）→ /agate/（0.7 APK，附分离式签名、证书与 SHA256）\n• Basalt / Breccia / Stratic → 各自产品页，CNB Release 主下载 + GitHub Release 镜像\n• 开发者文档 → 导航栏「开发者文档」\n• Bedrock 等其余产品仍在规划或开发中，暂未开放下载。\n\n注：本站为静态站点，不直接托管二进制文件。`,
+  '下载': `下载渠道汇总：\n\n• Chert 燧石启动器 → /chert/（2.5.6）\n• Agate 玛瑙（Android）→ /agate/（0.7 APK，附分离式签名、证书与 SHA256）\n• Basalt / Breccia / Stratic → 各自产品页，CNB Release 主下载 + GitHub Release 镜像\n• Geode 晶洞（开发者浏览器）→ 早期开发中，仅内部构建，暂未开放下载，详见 /geode/\n• 开发者文档 → 导航栏「开发者文档」\n• Bedrock 等其余产品仍在规划或开发中，暂未开放下载。\n\n注：本站为静态站点，不直接托管二进制文件。`,
   '你好': `你好，极客。\n\n我是 RLRS Studio 的伪 AI 助手——纯本地逻辑，零 API 调用。\n\n你可以问我关于 Chert、Breccia、Basalt、Agate、Stratic 等产品线的问题，或者试试「技术栈」「查壳」「开源」。`,
   'hello': `Hello, geek.\n\n我是 RLRS Studio 的伪 AI 助手。纯本地知识库，不联网。\n\n试试问：Chert、Breccia、Basalt、Agate、Stratic、技术栈、查壳、开源……`,
   '帮助': `你可以问我这些关键词：\n\n• **产品**：Chert / Breccia / Basalt / Bedrock / Agate / Stratic / Lithic / Magnetite / Rhyolite / Cobble / Pumice / Cobalt / Geode\n• **技术**：技术栈 / P2P / 查壳 / 敏感 API / HUD / Git / 仓库\n• **其他**：下载 / 开源 / 文档 / 加入 / MicroDOS / 你好\n\n或者随便问，我会尽力用极客幽默回应。`,

@@ -35,6 +35,7 @@
 .notice-warn p{font-size:13.8px;line-height:1.78;color:var(--text-2)}
 .notice-warn p+p{margin-top:8px}
 .notice-warn ul{padding-left:18px;display:grid;gap:6px;margin-top:6px}
+.notice-warn ul+p{margin-top:8px}
 .notice-warn li{font-size:13.8px;line-height:1.75;color:var(--text-2)}
 .notice-warn strong{color:var(--text)}
 .notice-warn code{font-family:var(--mono);font-size:12.5px;background:var(--bg-2);border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--text)}

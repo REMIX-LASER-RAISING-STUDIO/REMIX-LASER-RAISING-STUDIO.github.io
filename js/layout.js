@@ -41,6 +41,7 @@
         <a href="/breccia/" data-t="foot.p6">Breccia 安全透视</a>
         <a href="/stratic/" data-t="foot.p7">Stratic 地层</a>
         <a href="/agate/" data-t="foot.p8">Agate 移动端</a>
+        <a href="/geode/" data-t="foot.p9">Geode 浏览器</a>
         <a href="/sr/" data-t="foot.p2">崩铁工具集</a>
         <a href="/hub/" data-t="foot.p4">极客专栏</a>
         <a href="/join/" data-t="foot.p3">极客基地</a>

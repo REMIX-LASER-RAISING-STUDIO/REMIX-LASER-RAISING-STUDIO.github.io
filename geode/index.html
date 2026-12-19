@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-t="geode.title">Geode 晶洞 — 开发者浏览器（早期开发） | RLRS Studio</title>
+  <meta name="description" content="Geode 晶洞：Rust + Tauri 2 打造的开发者浏览器。多标签内嵌 WebView 与权限隔离、Dev Panel（导航日志 / JS 控制台 / 引擎信息）、fetch/XHR 请求日志、HTTP/SOCKS5 代理、Hosts 覆盖、历史、下载与设置。当前 0.2.0 早期开发，暂不对外分发。" />
+  <meta name="theme-color" content="#07090f" />
+  <link rel="canonical" href="https://remix-laser-raising-studio.github.io/geode/" />
+  <meta property="og:site_name" content="RLRS Studio" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Geode 晶洞 — 开发者浏览器（早期开发）" />
+  <meta property="og:description" content="Rust + Tauri 2 开发者浏览器：多标签内嵌 WebView 与权限隔离、Dev Panel、请求日志、代理与 Hosts 覆盖。0.2.0 早期开发中，暂未公开发布。" />
+  <meta property="og:url" content="https://remix-laser-raising-studio.github.io/geode/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/png" href="/geode/icon.png" />
+  <style>html{background:#07090f}html[data-theme="light"]{background:#f4f6fb}</style>
+  <link rel="stylesheet" href="/css/style.css?v=20261220d" />
+  <link rel="stylesheet" href="/css/product.css?v=20261220d" />
+  <script>try{if(localStorage.getItem("rlrs-hub-theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}</script>
+  <script>try{var _l=localStorage.getItem("rlrs-site-lang");if(_l)document.documentElement.lang=_l==="en"?"en":_l==="zh-TW"?"zh-Hant":_l==="lzh"?"lzh":"zh-CN";}catch(e){}</script>
+</head>
+<body class="prod-page" data-nav="projects">
+<main class="page">
+
+  <section class="prod-hero">
+    <div class="container prod-hero-in">
+      <div>
+        <div class="prod-badges">
+          <img class="prod-hero-ico" src="/geode/icon.png" width="54" height="54" alt="Geode 图标" />
+          <span class="pill pill-beta" data-t="geode.hero.tag">Windows · 早期开发</span>
+          <span class="ver">v0.2.0</span>
+        </div>
+        <h1>Geode <small data-t="pg.cn.geode">晶洞</small></h1>
+        <div class="prod-sub" data-t="geode.hero.sub">开发者浏览器 · Rust + Tauri 2.13 / React 19 · WebView2 / WKWebView / WebKitGTK</div>
+        <p class="prod-lead" data-t="geode.hero.lead">Geode 是一个本地优先的开发者浏览器：多标签浏览、内嵌子 WebView 与权限隔离，加上 Dev Panel 的导航日志、JS 控制台、引擎信息与 fetch/XHR 请求日志；代理、Hosts 覆盖和忽略证书错误都收在同一处。当前处于 0.2.0 早期开发，先把基础浏览、调试面板与稳定性走通，CEF OSR 渲染管线与完整请求拦截仍在路上。</p>
+        <div class="prod-actions">
+          <a class="btn btn-primary btn-lg" href="#features">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7.5h15M4.5 12h15M4.5 16.5h9"/></svg>
+            <span data-t="pg.features">功能</span>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#arch"><span data-t="geode.act.arch">架构</span></a>
+          <a class="btn btn-ghost btn-lg" href="#status"><span data-t="geode.act.status">开发状态</span></a>
+        </div>
+        <div class="prod-credit" data-t="geode.credit">RLRS Studio 出品 · Rust + Tauri 2.13 · React 19 / TypeScript · 内部开发版</div>
+      </div>
+      <div class="term" aria-label="Geode 0.2.0 状态面板">
+        <div class="term-bar"><i></i><i></i><i></i><span>geode — status</span></div>
+        <div class="term-body">
+          <div class="term-row"><span class="term-k">ver</span><span class="term-v">Geode <b>0.2.0</b> · internal</span></div>
+          <div class="term-row"><span class="term-k">stack</span><span class="term-v">Rust 1.92 · Tauri 2.13</span></div>
+          <div class="term-row"><span class="term-k">ui</span><span class="term-v">React 19 · TypeScript · TDesign</span></div>
+          <div class="term-row"><span class="term-k">web</span><span class="term-v">WebView2 / WKWebView / WebKitGTK</span></div>
+          <div class="term-row"><span class="term-k">cef</span><span class="term-v term-off">OSR adapter skeleton</span></div>
+          <div class="term-row"><span class="term-k">panel</span><span class="term-v">nav log · console · engine</span></div>
+          <div class="term-row"><span class="term-k">net</span><span class="term-v">fetch log · proxy · hosts</span></div>
+          <div class="term-row"><span class="term-k">build</span><span class="term-v">NSIS · 3.95 MiB · GUI</span></div>
+          <div class="term-cmd"><span class="term-p">$</span><span>geode --status</span><i class="term-caret"></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="prod-facts">
+        <div class="prod-fact"><b data-t="geode.fact.1b">0.2.0</b><span data-t="geode.fact.1s">当前版本（内部开发版，未公开发布）</span></div>
+        <div class="prod-fact"><b data-t="geode.fact.2b">4 套</b><span data-t="geode.fact.2s">引擎适配：WebView2 / WKWebView / WebKitGTK / CEF OSR 骨架</span></div>
+        <div class="prod-fact"><b data-t="geode.fact.3b">0 权限</b><span data-t="geode.fact.3s">网页内容跑在 content-* 子 webview，不继承任何 Tauri capabilities</span></div>
+        <div class="prod-fact"><b data-t="geode.fact.4b">3.95 MiB</b><span data-t="geode.fact.4s">内部 NSIS 安装包（Geode_0.2.0_x64-setup.exe），不对外分发</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-sec" id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">FEATURES</span>
+        <h2 data-t="geode.feats.h">先把浏览器外壳和调试面板做扎实</h2>
+      </div>
+      <div class="prod-feats">
+        <div class="pcard">
+          <span class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M3 9h18"/><path d="M6.5 6.8h.01M9.5 6.8h.01"/></svg></span>
+          <h3 data-t="geode.f1.t">多标签外壳，会话自动恢复</h3>
+          <p data-t="geode.f1.d">地址栏、前进 / 后退 / 刷新、加载状态与标题同步；标签可拖拽排序，标签页与活动标签自动持久化，重启后恢复。Ctrl/Cmd + L / R / T / W / Tab / H / D / , / ` 常用快捷键齐备。</p>
+          <div class="ptags"><span data-t="geode.f1.g">拖拽排序 · 会话恢复 · 快捷键</span></div>
+        </div>
+        <div class="pcard">
+          <span class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M10 5v14"/><path d="M13 10h4.5M13 14h3"/></svg></span>
+          <h3 data-t="geode.f2.t">子 WebView 标签与权限隔离</h3>
+          <p data-t="geode.f2.d">网页内容运行在独立的 content-* 子 webview 里，通过 Tauri 2 multi-webview 嵌在同一个主窗口内：不是独立顶层窗口，没有额外边框或任务栏条目。main webview 持有 core:default，content-* 不继承任何权限。</p>
+          <div class="ptags"><span data-t="geode.f2.g">multi-webview · 同窗嵌入 · 零权限隔离</span></div>
+        </div>
+        <div class="pcard">
+          <span class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M7 9.5l2.2 2.2L7 13.9"/><path d="M11.5 14h4.5"/></svg></span>
+          <h3 data-t="geode.f3.t">Dev Panel：导航日志、控制台与引擎信息</h3>
+          <p data-t="geode.f3.d">每个标签页的导航日志、JavaScript 控制台与引擎信息集中在同一个面板里，按 Ctrl/Cmd + ` 随时开关。网络页列出当前标签页的 fetch / XHR 请求：方法、URL、状态码与耗时。</p>
+          <div class="ptags"><span data-t="geode.f3.g">导航日志 · JS 控制台 · 请求耗时</span></div>
+        </div>
+        <div class="pcard">
+          <span class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M3.8 12h16.4M12 3.8c2.5 2.4 2.5 14 0 16.4M12 3.8c-2.5 2.4-2.5 14 0 16.4"/></svg></span>
+          <h3 data-t="geode.f4.t">开发者网络：代理、Hosts 覆盖与证书开关</h3>
+          <p data-t="geode.f4.d">支持 http:// / socks5:// 代理、hosts 规则（host → target）与忽略证书错误开关；Windows 下映射为 WebView2 的浏览器参数，并按设置哈希隔离数据目录。设置只影响之后新建的标签页，已打开的标签需关闭重建。</p>
+          <div class="ptags"><span data-t="geode.f4.g">HTTP / SOCKS5 · Hosts 覆盖 · 忽略证书错误</span></div>
+        </div>
+        <div class="pcard">
+          <span class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.6V12l3 1.8"/></svg></span>
+          <h3 data-t="geode.f5.t">历史、下载与完整设置页</h3>
+          <p data-t="geode.f5.d">历史记录按时间倒序、可搜索、点击跳转与清空；下载请求统一落到下载目录并列出状态，可打开目录；设置页覆盖外观（主题 / 强调色 / 80–140% 缩放）、启动行为、默认搜索引擎（Bing / Google / DuckDuckGo / 百度）、隐私清理、数据目录与关于信息，全部持久化。</p>
+          <div class="ptags"><span data-t="geode.f5.g">历史搜索 · 下载管理 · 全部持久化</span></div>
+        </div>
+        <div class="pcard">
+          <span class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 4.5 6.5v5.2c0 4.4 3.1 7.4 7.5 8.8 4.4-1.4 7.5-4.4 7.5-8.8V6.5z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.4"/></svg></span>
+          <h3 data-t="geode.f6.t">稳定性打磨：原子写入、防降级与边界同步</h3>
+          <p data-t="geode.f6.d">会话写入改为临时文件 + 原子改名并串行化；URL 规范化按 authority 精确匹配 loopback，localhost.evil.com 不再被误判为本地而降级为 http；下载完成按精确目标路径匹配；新建标签页走 async + spawn_blocking 规避 Windows 死锁；双 requestAnimationFrame + ResizeObserver 同步子 webview 边界，最大化不再错位。</p>
+          <div class="ptags"><span data-t="geode.f6.g">原子写入 · loopback 防降级 · 边界同步</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-sec alt" id="arch">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">ARCHITECTURE</span>
+        <h2 data-t="geode.arch.h">外壳、内核与引擎适配层</h2>
+        <p data-t="geode.arch.note">网页内容是同一个主窗口里的子 webview，Rust 侧通过 BrowserEngine trait 适配各平台系统 WebView。</p>
+      </div>
+      <div class="two-col">
+        <div>
+          <p class="usage-cap">engine &amp; webview layout</p>
+          <pre class="codeblock">React UI (main 窗口)
+    │ Tauri commands / events
+    ▼
+Rust Core（标签页状态、网络策略）
+    │ BrowserEngine trait
+    ├── WebView2        Windows
+    ├── WKWebView       macOS
+    ├── WebKitGTK       Linux 默认
+    └── CEF OSR         Linux --features cef（适配器骨架）
+
+main webview ── core:default
+content-&lt;id&gt; child webview ── 0 capabilities</pre>
+        </div>
+        <ul class="plain-list">
+          <li data-t="geode.arch.1">网页内容运行在独立的 content-* 子 webview 中，由 sync_bounds 与主窗口客户区对齐；main 持有 core:default，content-* 零权限。</li>
+          <li data-t="geode.arch.2">multi-webview API 依赖 Tauri 的 unstable feature，Cargo.toml 把 tauri 固定为 =2.13.0，升级前需重新核对 API。</li>
+          <li data-t="geode.arch.3">Windows 走系统 WebView2、macOS 走 WKWebView、Linux 默认回退 WebKitGTK；Windows 构建使用 GUI 子系统，geode.exe 不弹控制台窗口。</li>
+          <li data-t="geode.arch.4">Linux 的 CEF OSR 适配器（--features cef）目前只是接口与事件契约骨架，不能真正渲染网页；它是下一步接入真实内核的起点。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-sec" id="status">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">STATUS</span>
+        <h2 data-t="geode.status.h">0.2.0 做到哪一步了</h2>
+        <p data-t="geode.status.note">早期开发不等于可用成品：下面这些是当前仓库里已经验证过的能力，以及明确还没做的部分。</p>
+      </div>
+      <div class="two-col">
+        <div>
+          <p class="usage-cap" data-t="geode.status.done">已实现（0.2.0）</p>
+          <ul class="plain-list">
+            <li data-t="geode.status.d1">浏览器外壳：多标签、地址栏、前进 / 后退 / 刷新、加载状态、标题同步</li>
+            <li data-t="geode.status.d2">会话恢复：标签页与活动标签持久化，重启后自动恢复</li>
+            <li data-t="geode.status.d3">历史记录页：倒序、搜索、点击跳转、清空</li>
+            <li data-t="geode.status.d4">下载管理：捕获下载请求、状态列表、打开下载目录</li>
+            <li data-t="geode.status.d5">外观与交互：深浅主题、Aurora 强调色、80–140% 缩放、标签拖拽排序</li>
+            <li data-t="geode.status.d6">设置页：外观、启动行为、默认搜索引擎、隐私清理、数据目录、关于</li>
+            <li data-t="geode.status.d7">Dev Panel：导航日志、JS 控制台、引擎信息、fetch / XHR 请求日志</li>
+            <li data-t="geode.status.d8">开发者网络：HTTP / SOCKS5 代理、Hosts 覆盖、忽略证书错误（Windows WebView2 参数级）</li>
+            <li data-t="geode.status.d9">稳定性：原子会话写入、loopback 防降级、下载精确匹配、新建标签页防死锁、子 webview 边界同步</li>
+          </ul>
+        </div>
+        <div>
+          <p class="usage-cap" data-t="geode.status.todo">尚未实现 / 下一步</p>
+          <ul class="plain-list">
+            <li data-t="geode.status.t1">CEF OSR 真实渲染管线：子进程、消息循环、on_paint 帧回传、输入转发、CDP 远程调试</li>
+            <li data-t="geode.status.t2">完整的请求拦截 / 改写与 MITM 证书注入（当前是 WebView2 参数级能力，不是代理式抓包）</li>
+            <li data-t="geode.status.t3">Hosts 覆盖与忽略证书错误依赖 WebView2 浏览器参数，macOS / Linux 下设置会保存但不生效</li>
+            <li data-t="geode.status.t4">请求探针只注入主 frame，抓不到 iframe 内部请求或 WebSocket</li>
+            <li data-t="geode.status.t5">公开发布：目前只有内部开发版，暂无公开安装包、公开仓库与自动更新</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-sec alt" id="limits">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">NOTES</span>
+        <h2 data-t="pg.limits.h">已知限制</h2>
+      </div>
+      <ul class="plain-list">
+        <li data-t="geode.limits.1">早期开发版本，仅内部构建与验证，不对外分发；功能、行为与数据格式都可能变动，不要把它当作日常浏览器或用于重要资料。</li>
+        <li data-t="geode.limits.2">目前只完成 Windows x64 的构建、打包与运行验证（WebView2 + NSIS 安装包）；macOS / Linux 走系统 WebView 适配层，尚未打包验证。</li>
+        <li data-t="geode.limits.3">Hosts 覆盖与忽略证书错误目前仅在 Windows 生效；开发者网络设置只影响之后新建的标签页，已打开的标签页需要关闭重建。</li>
+        <li data-t="geode.limits.4">请求日志只采集主 frame 的 fetch / XHR，不覆盖 iframe、WebSocket 或其他浏览器流量；Geode 不是抓包或 MITM 工具。</li>
+        <li data-t="geode.limits.5">数据保存在 %APPDATA%/dev.geode.browser/（geode-store.json、downloads/、webviews/哈希目录）；早期版本不保证配置格式向后兼容，重置前请自行备份。</li>
+        <li data-t="geode.limits.6">代理、Hosts 规则与忽略证书错误会改变网页真实的网络行为与 TLS 校验；请只在本地调试与可信网络中使用，调试结束恢复默认设置。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="prod-sec" id="risk">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">RISK</span>
+        <h2 data-t="geode.risk.h">早期开发版，先看清它会改什么</h2>
+      </div>
+      <div class="notice-warn">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 2.8 19.5h18.4z"/><path d="M12 9.5v4.6"/><path d="M12 17.1h.01"/></svg><span data-t="pg.risk">风险与免责</span></h3>
+        <p><strong data-t="pg.nonpro">非专业人士请勿带着疑问启动软件。</strong></p>
+        <ul>
+          <li data-t="geode.risk.1">Geode 处于早期开发阶段，功能不完整，可能存在缺陷、崩溃或数据丢失风险；不要用它登录重要账号、处理敏感数据，也不要替代日常浏览器。</li>
+          <li data-t="geode.risk.2">「忽略证书错误」会关闭 TLS 校验，「Hosts 规则」与「代理」会改变域名解析和流量走向——只在本地调试与可信网络中使用，调试结束请恢复默认并重建标签页。</li>
+          <li data-t="geode.risk.3">当前不提供公开安装包；如果后续发布，只会通过官网、CNB 与 GitHub Release 公布。请勿运行来路不明的所谓 Geode 安装包。</li>
+        </ul>
+        <p data-t="pg.no_warranty">软件按“现状”提供，不附带任何明示或暗示的担保；使用前请自行评估并承担风险。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-sec alt" id="requirements">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">REQUIREMENTS</span>
+        <h2 data-t="pg.req.h">运行环境与依赖</h2>
+      </div>
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <tbody>
+            <tr><th>运行平台</th><td data-t="geode.req.os">Windows 10 / 11 x64（系统 WebView2）；macOS 走 WKWebView、Linux 默认 WebKitGTK，尚未打包验证</td></tr>
+            <tr><th>技术栈</th><td data-t="geode.req.stack">Rust 1.92+ · Tauri 2.13（multi-webview，unstable feature）· React 19 / TypeScript / Vite 8 · TDesign React</td></tr>
+            <tr><th>构建环境</th><td data-t="geode.req.build">Node.js 22+、Rust 1.92+、Tauri 2 桌面依赖；Windows x86_64-pc-windows-gnu 目标，scripts/tauri.mjs 自动注入内置 windres 包装器与工具链路径</td></tr>
+            <tr><th>数据目录</th><td data-t="geode.req.data">%APPDATA%/dev.geode.browser/geode-store.json；下载在 downloads/，WebView2 数据在 webviews/配置哈希/</td></tr>
+            <tr><th>内部构建</th><td data-t="geode.req.dist">内部构建 Geode_0.2.0_x64-setup.exe（NSIS，约 3.95 MiB）；仅内部使用，不对外分发</td></tr>
+            <tr><th>版本</th><td data-t="geode.req.ver">0.2.0（package.json / tauri.conf.json）；identifier dev.geode.browser；6 项 Rust 单元测试通过</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-sec" id="build">
+    <div class="container two-col">
+      <div>
+        <div class="section-head">
+          <span class="kicker">BUILD</span>
+          <h2 data-t="geode.build.h">内部开发与构建</h2>
+        </div>
+        <ol class="steps">
+          <li data-t="geode.steps.1">准备 Node.js 22+、Rust 1.92+ 与 Tauri 2 桌面依赖。仓库目前未公开，仅在开发机本地维护，暂不提供克隆地址。</li>
+          <li data-t="geode.steps.2">安装前端依赖并启动开发模式：npm install；npm run tauri dev。Windows 下 scripts/tauri.mjs 会自动探测 cargo / rustup 并注入内置工具链。</li>
+          <li data-t="geode.steps.3">打包：npm run tauri build 生成 Geode_0.2.0_x64-setup.exe；只要可执行文件用 npm run tauri build -- --no-bundle；cargo test / clippy / --features cef 按需执行。</li>
+        </ol>
+      </div>
+      <div>
+        <p class="usage-cap" data-t="geode.build.t">从源码构建</p>
+        <pre class="codeblock">npm install
+npm run tauri dev        # 开发模式
+npm run tauri build      # NSIS：Geode_0.2.0_x64-setup.exe
+npm run tauri build -- --no-bundle   # 仅 geode.exe
+
+cd src-tauri
+cargo test                            # 6 项单元测试
+cargo clippy --all-targets -- -D warnings
+cargo check --features cef            # Linux CEF OSR 适配器骨架</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-sec alt" id="feedback">
+    <div class="container">
+      <div class="fb-box">
+        <div>
+          <h3 data-t="pg.feedback">反馈与问题</h3>
+          <p data-t="geode.fb.1">Geode 仍在早期开发，仓库与 Issues 入口尚未公开。如果你拿到内部构建，遇到问题请附上版本号、系统版本、复现步骤与完整日志反馈给工作室；合作或试用意向可通过邮件或「加入我们」联系。</p>
+        </div>
+        <div class="fb-actions">
+          <a class="btn btn-primary" href="mailto:bingjianremix@outlook.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4.5 7.5 12 13l7.5-5.5"/></svg>
+            <span data-t="geode.fb.mail">邮件联系</span>
+          </a>
+          <a class="btn btn-ghost" href="/join/"><span data-t="geode.fb.join">加入我们</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script src="/js/pages-i18n.js?v=20261220d" charset="utf-8"></script>
+<script src="/js/site-i18n.js?v=20261220d" charset="utf-8"></script>
+<script src="/js/layout.js?v=20261220d" charset="utf-8"></script>
+<script src="/js/seasonal.js?v=20261220d" charset="utf-8"></script>
+<script src="/festival-fx.js?v=20261220d" defer></script>
+</body>
+</html>
