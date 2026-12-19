@@ -5,6 +5,7 @@
  *   Basalt  -> /RLRS-update/basalt.json
  *   Breccia -> /RLRS-update/breccia.json
  *   Stratic -> /RLRS-update/stratic.json
+ *   Agate   -> /RLRS-update/agate.json
  * 读取失败时保留页面里的静态兜底内容。
  */
 (function () {

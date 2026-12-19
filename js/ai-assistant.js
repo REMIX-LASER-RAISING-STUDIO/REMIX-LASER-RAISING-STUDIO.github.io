@@ -41,7 +41,7 @@ const KnowledgeBase = {
   // ==================== 7. 其他产品线 ====================
   'pumice': `Pumice（浮石）是 P2P 联机网关项目。\n\n基于自研 UDP 打洞技术，目标是让任何 TCP/UDP 端口都能一键映射，脱离特定启动器的限制。\n\n状态：概念规划中。`,
   'cobalt': `Cobalt（钴）是工作室独立软件（不属于 13 条生态产品线）中的化学实验室模拟工具。\n\n灵感来自深邃钴蓝，提供可视化反应过程与试剂操作，让实验安全且可反复进行。\n\n状态：核心开发中。`,
-  'agate': `Agate（玛瑙，旧称 Pebble）是移动端文件管理器，深度集成 Git 能力。\n\n你可以在手机上直接浏览、修改并提交仓库，不必回到电脑前。它还支持动态 Web 服务器、压缩包与 Markdown 预览和内置的 Diff 视图。\n\n状态：0.7 内测中，暂未公开发布。`,
+  'agate': `Agate（玛瑙，旧称 Pebble）是移动端文件管理器，深度集成 Git 能力。\n\n你可以在手机上直接浏览、修改并提交仓库，不必回到电脑前。它还支持动态 Web 服务器、压缩包与 Markdown 预览和内置的 Diff 视图。\n\n状态：v0.7 已发布（Android arm64-v8a，需 Android 7.0+）；APK、分离式 CMS 签名与 SHA256 在 /agate/ 页面下载。`,
   'pebble': `Pebble 是 Agate（玛瑙）移动端文件管理器的旧称，现已更名。\n\n功能不变：手机上直接浏览、修改并提交 Git 仓库，内置 Diff 视图。`,
   '玛瑙': `Agate（玛瑙）是我们的移动端效率工具。\n\n它结合了 Git 引擎和文件管理，让你能在 Android 设备上直接进行代码审阅、Diff 查看和提交。完全契合我们“随时随地极客”的理念。`,
   'geode': `Geode（晶洞）是一款基于 Rust 的极简开发者浏览器。\n\n规划中的特性：本地预览服务器、开发网站纯净模式（自动去广告与追踪脚本）。\n\n状态：概念规划中。`,
@@ -63,7 +63,7 @@ const KnowledgeBase = {
   'commit': `Stratic（同步核心）的智能 Commit 机制非常人性化。\n\n一旦触发自动提交，底层的 \`PushStrategyManager\` 会生成统一的 Commit Message：\n\`Stratic Auto-Sync\`\n\n配合文件系统监听（FileSystemWatcher），即使你连续保存 100 次，也只会产生一次干净的提交记录。`,
 
   // ==================== 10. 基础闲聊与兜底 ====================
-  '下载': `下载渠道汇总：\n\n• Chert 燧石启动器 → 首页「前往燧石官网」\n• 开发者文档 → 导航栏「开发者文档」\n• 其他工具（Breccia/Basalt/Bedrock 等）多数仍在开发中，暂未开放下载。\n\n注：本站为静态站点，不直接托管二进制文件。`,
+  '下载': `下载渠道汇总：\n\n• Chert 燧石启动器 → /chert/（2.5.6）\n• Agate 玛瑙（Android）→ /agate/（0.7 APK，附分离式签名、证书与 SHA256）\n• Basalt / Breccia / Stratic → 各自产品页，CNB Release 主下载 + GitHub Release 镜像\n• 开发者文档 → 导航栏「开发者文档」\n• Bedrock 等其余产品仍在规划或开发中，暂未开放下载。\n\n注：本站为静态站点，不直接托管二进制文件。`,
   '你好': `你好，极客。\n\n我是 RLRS Studio 的伪 AI 助手——纯本地逻辑，零 API 调用。\n\n你可以问我关于 Chert、Breccia、Basalt、Agate、Stratic 等产品线的问题，或者试试「技术栈」「查壳」「开源」。`,
   'hello': `Hello, geek.\n\n我是 RLRS Studio 的伪 AI 助手。纯本地知识库，不联网。\n\n试试问：Chert、Breccia、Basalt、Agate、Stratic、技术栈、查壳、开源……`,
   '帮助': `你可以问我这些关键词：\n\n• **产品**：Chert / Breccia / Basalt / Bedrock / Agate / Stratic / Lithic / Magnetite / Rhyolite / Cobble / Pumice / Cobalt / Geode\n• **技术**：技术栈 / P2P / 查壳 / 敏感 API / HUD / Git / 仓库\n• **其他**：下载 / 开源 / 文档 / 加入 / MicroDOS / 你好\n\n或者随便问，我会尽力用极客幽默回应。`,

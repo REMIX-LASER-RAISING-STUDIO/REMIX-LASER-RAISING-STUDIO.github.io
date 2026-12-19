@@ -1,0 +1,98 @@
+{
+  "product": "Agate",
+  "version": "0.7",
+  "tag": "v0.7",
+  "channel": "stable",
+  "releaseDate": "2026-12-20",
+  "cnbRepo": "https://cnb.cool/RLRS-Studio/Agate-Android-Git-Explorer",
+  "githubRepo": "https://github.com/BingJian-REMIX/Agate-Android-Git-Explorer",
+  "releasePage": {
+    "cnb": "https://cnb.cool/RLRS-Studio/Agate-Android-Git-Explorer/-/releases",
+    "github": "https://github.com/BingJian-REMIX/Agate-Android-Git-Explorer/releases/tag/v0.7"
+  },
+  "issues": {
+    "github": "https://github.com/BingJian-REMIX/Agate-Android-Git-Explorer/issues",
+    "cnb": "https://cnb.cool/RLRS-Studio/Agate-Android-Git-Explorer/-/issues"
+  },
+  "assets": [
+    {
+      "name": "com.agate.app-Signed.apk",
+      "cnbUrl": "https://cnb.cool/RLRS-Studio/Agate-Android-Git-Explorer/-/releases/download/v0.7/com.agate.app-Signed.apk",
+      "githubUrl": "https://github.com/BingJian-REMIX/Agate-Android-Git-Explorer/releases/download/v0.7/com.agate.app-Signed.apk",
+      "size": 75179431,
+      "sha256": "d320be57933761ec2ce85237fafccc4a8dfdb7a7570ac7216f3e7a03c0dbcc85",
+      "title": {
+        "zh": "Android 安装包（APK）",
+        "en": "Android package (APK)"
+      },
+      "note": {
+        "zh": "Release 构建，已做 Android v2 + v3 签名（证书 CN=Agate）；版本 0.7（versionCode 7），最低 Android 7.0（API 24）。",
+        "en": "Release build signed with Android Signature Scheme v2 + v3 (certificate CN=Agate). Version 0.7 (versionCode 7), requires Android 7.0+ (API 24)."
+      },
+      "tag": {
+        "zh": "推荐",
+        "en": "Recommended"
+      }
+    },
+    {
+      "name": "com.agate.app-Signed.apk.sig",
+      "cnbUrl": "https://cnb.cool/RLRS-Studio/Agate-Android-Git-Explorer/-/releases/download/v0.7/com.agate.app-Signed.apk.sig",
+      "githubUrl": "https://github.com/BingJian-REMIX/Agate-Android-Git-Explorer/releases/download/v0.7/com.agate.app-Signed.apk.sig",
+      "size": 1280,
+      "sha256": "b2f7b3ab2e335c203196c6cefe17ed50a14c5df3979fe473cfbc12acc24cec3a",
+      "title": {
+        "zh": "APK 分离式签名（CMS / PKCS#7）",
+        "en": "Detached APK signature (CMS / PKCS#7)"
+      },
+      "note": {
+        "zh": "覆盖整个 com.agate.app-Signed.apk 的 SHA-256 分离签名（DER，RSA-2048），签名证书 CN=RLRS-Studio；配合 RLRS-Studio.cer 校验，不修改 APK。",
+        "en": "Detached SHA-256 signature (DER, RSA-2048) over the whole com.agate.app-Signed.apk, made with the CN=RLRS-Studio certificate; verify with RLRS-Studio.cer. Does not modify the APK."
+      }
+    },
+    {
+      "name": "RLRS-Studio.cer",
+      "cnbUrl": "https://cnb.cool/RLRS-Studio/Agate-Android-Git-Explorer/-/releases/download/v0.7/RLRS-Studio.cer",
+      "githubUrl": "https://github.com/BingJian-REMIX/Agate-Android-Git-Explorer/releases/download/v0.7/RLRS-Studio.cer",
+      "size": 768,
+      "sha256": "90f5bbd2a9455b7809179104132f415ffafa8472f18dbb00ba62605297f7c41e",
+      "title": {
+        "zh": "分离签名证书（CN=RLRS-Studio）",
+        "en": "Detached-signature certificate (CN=RLRS-Studio)"
+      },
+      "note": {
+        "zh": "自签 RSA-2048 证书（DER）。SHA-1 指纹 E83E89DC12B0B291EF9C390ABE3943E3F736635E，有效期至 2027-09-10。",
+        "en": "Self-signed RSA-2048 certificate (DER). SHA-1 fingerprint E83E89DC12B0B291EF9C390ABE3943E3F736635E, valid until 2027-09-10."
+      }
+    },
+    {
+      "name": "Agate-v0.7-SHA256.txt",
+      "cnbUrl": "https://cnb.cool/RLRS-Studio/Agate-Android-Git-Explorer/-/releases/download/v0.7/Agate-v0.7-SHA256.txt",
+      "githubUrl": "https://github.com/BingJian-REMIX/Agate-Android-Git-Explorer/releases/download/v0.7/Agate-v0.7-SHA256.txt",
+      "size": 268,
+      "sha256": "19b9a0480943b844d3eeec95275361bb2d50bf9c1d7fada63712679f67a90db7",
+      "title": {
+        "zh": "校验值文件（SHA256）",
+        "en": "Checksums (SHA256)"
+      },
+      "note": {
+        "zh": "APK、分离签名与证书三者的 SHA-256，sha256sum -c 兼容格式。",
+        "en": "SHA-256 for the APK, detached signature and certificate, in sha256sum -c compatible format."
+      }
+    },
+    {
+      "name": "com.agate.app-Signed.aab",
+      "cnbUrl": "https://cnb.cool/RLRS-Studio/Agate-Android-Git-Explorer/-/releases/download/v0.7/com.agate.app-Signed.aab",
+      "githubUrl": "https://github.com/BingJian-REMIX/Agate-Android-Git-Explorer/releases/download/v0.7/com.agate.app-Signed.aab",
+      "size": 74465058,
+      "sha256": "ad0ce5fac2aad26533d3d3e67ac7aa38f1c17fed1122c61ca48bb5d0135121857",
+      "title": {
+        "zh": "Android App Bundle（AAB，上架用）",
+        "en": "Android App Bundle (AAB, for stores)"
+      },
+      "note": {
+        "zh": "应用商店上架用的 App Bundle（含 arm64-v8a 与 x86_64 运行时）；直接安装请下载上面的 APK。",
+        "en": "App Bundle for store submission (ships arm64-v8a and x86_64 runtimes); download the APK above to install directly."
+      }
+    }
+  ]
+}
