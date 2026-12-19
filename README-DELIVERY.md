@@ -37,3 +37,8 @@
 - 导航与页脚全部回到本站（/chert/ 等），不再引用 chert-launcher.github.io；首页产品卡链接到对应产品页。
 - 每页包含风险与免责、已知限制、环境要求与双端反馈（GitHub Issues 优先，CNB Issues 备用）。
 - 缓存版本号统一更新为 ?v=20261219。
+
+## 2026-12-20 回退与修复
+- Chert 2.6.0 为内测版本不对外分发：GitHub Release v2.6.0 的 6 个安装包已删除、标记 prerelease 并注明内测；对外分发与更新源（latest.json / chert-upgrade/latest.json / 旧站 latest.json）统一回退到 2.5.6（CNB 直链 + GitHub 镜像）。
+- /chert/ 改为 2.5.6 下载；hero 与预览区改为真实 Chert Launcher 2.5.6 实机截图（ui-game / ui-download / ui-settings / ui-accounts），不再展示 HTML 预览截图。
+- Breccia 修复启动崩溃（Assets/breccia.ico 改为 DIB/BMP 帧，WPF Window.Icon 可正常解码），发布 1.3.1（CNB + GitHub），breccia.json、页面与首页标签同步到 1.3.1。

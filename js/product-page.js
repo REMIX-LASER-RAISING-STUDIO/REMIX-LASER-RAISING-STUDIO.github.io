@@ -79,7 +79,7 @@
     var html = '';
     if (product === 'chert') {
       var w = state.wpf || {};
-      var v = w.version || '2.6.0';
+      var v = w.version || '2.5.6';
       var base = 'https://cnb.cool/RLRS-Studio/Chert-WPF/-/releases/download/v' + v + '/';
       var gh = 'https://github.com/BingJian-REMIX/Chert-WPF/releases/download/v' + v + '/';
       var list = [
@@ -132,7 +132,7 @@
       }
       if (w.releaseDate) setText('[data-p-date]', w.releaseDate);
       if (data && data.wpf) {
-        var base = 'https://github.com/BingJian-REMIX/Chert-WPF/releases/tag/v' + (w.version || '2.6.0');
+        var base = 'https://github.com/BingJian-REMIX/Chert-WPF/releases/tag/v' + (w.version || '2.5.6');
         setHref('[data-p-release-gh]', base);
       }
       setHref('[data-p-release-cnb]', 'https://cnb.cool/RLRS-Studio/Chert-WPF/-/releases');
