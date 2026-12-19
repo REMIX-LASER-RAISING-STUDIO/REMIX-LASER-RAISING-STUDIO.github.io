@@ -44,3 +44,4 @@
 - Breccia 修复启动崩溃（Assets/breccia.ico 改为 DIB/BMP 帧，WPF Window.Icon 可正常解码），发布 1.3.1（CNB + GitHub），breccia.json、页面与首页标签同步到 1.3.1。
 - Stratic 0.7.0：Release 资产（CNB 与 GitHub 同一文件，SHA256 cb3caf06…c973bf93，7,773,664 字节）经核验已用 CN=RLRS-Studio 证书 Authenticode 签名（含 DigiCert 时间戳），无需重发；修正 stratic.json 与 /stratic/ 静态兜底里误写成未签名构建的旧 size/sha256（7,766,528 / 2a87a4f3…），并在说明中注明已签名。
 - 新增 `/agate/` 产品页（Agate 玛瑙 0.7 内测中，不提供下载）：素材来自用户提供的 11 张 Android 真机截图（com.agate.app），取 8 张进入真机实拍图库，另 3 张合成首屏 hero.png；首页 Agate 卡片与页脚（foot.p8）已链到 /agate/；ai-assistant 状态同步为「0.7 内测中」。站点提交 a5a7c11，线上 /agate/、assets、icon.svg 均 200。
+- 删除首页 Agate 卡片简介里与事实不符的「内置云端 AI 专精文件操作」（四语言 home.agate.d + index.html 静态兜底），只保留本地文件管理与 libgit2 深度集成；全部页面静态资源版本号 `?v=20261220a`→`20261220b`。
