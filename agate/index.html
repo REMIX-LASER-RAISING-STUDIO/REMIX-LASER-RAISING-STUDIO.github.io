@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-t="agate.title">Agate 玛瑙 — Android Git 文件管理器 | RLRS Studio</title>
+  <meta name="description" content="Agate 玛瑙：Android 优先的 Git 文件管理器。本地文件管理、M/U/D 状态徽标、提交历史与单次 Diff、HTTPS 克隆 / 拉取 / 推送 / rebase，压缩包与 Markdown 免解压预览。0.7 内测中。" />
+  <meta name="theme-color" content="#07090f" />
+  <link rel="canonical" href="https://remix-laser-raising-studio.github.io/agate/" />
+  <meta property="og:site_name" content="RLRS Studio" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Agate 玛瑙 — Android Git 文件管理器" />
+  <meta property="og:description" content="把 Git 仓库装进口袋：状态徽标、提交历史与 Diff、克隆 / 拉取 / 推送 / rebase，压缩包与 Markdown 直接预览。" />
+  <meta property="og:url" content="https://remix-laser-raising-studio.github.io/agate/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="/agate/icon.svg" />
+  <style>html{background:#07090f}html[data-theme="light"]{background:#f4f6fb}</style>
+  <link rel="stylesheet" href="/css/style.css?v=20261220a" />
+  <link rel="stylesheet" href="/css/product.css?v=20261220a" />
+  <script>try{if(localStorage.getItem("rlrs-hub-theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}</script>
+  <script>try{var _l=localStorage.getItem("rlrs-site-lang");if(_l)document.documentElement.lang=_l==="en"?"en":_l==="zh-TW"?"zh-Hant":_l==="lzh"?"lzh":"zh-CN";}catch(e){}</script>
+</head>
+<body class="prod-page" data-nav="projects">
+<main class="page">
+
+  <section class="prod-hero">
+    <div class="container prod-hero-in">
+      <div>
+        <div class="prod-badges">
+          <img class="prod-hero-ico" src="/agate/icon.svg" width="54" height="54" alt="Agate 图标" />
+          <span class="pill pill-beta" data-t="agate.hero.tag">Android · 内测中</span>
+          <span class="ver">v0.7</span>
+        </div>
+        <h1>Agate <small data-t="pg.cn.agate">玛瑙</small></h1>
+        <div class="prod-sub" data-t="agate.hero.sub">Android 优先的 Git 文件浏览器 · .NET MAUI / LibGit2Sharp · 亮 / 暗双主题</div>
+        <p class="prod-lead" data-t="agate.hero.lead">把 Git 仓库装进口袋：本地文件管理带 M / U / D 状态徽标，工作区抽屉勾选即 stage、一次 Commit &amp; Push；提交历史、单次提交 Diff、HTTPS 克隆 / 拉取 / 推送与 rebase 现场处理都在手机上完成，压缩包、Markdown、图片、字体与音视频免解压直接预览。</p>
+        <div class="prod-actions">
+          <a class="btn btn-primary btn-lg" href="#shots">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14v15H5z"/><path d="M9 15l2.4-2.8 2 2 1.8-2.2L18 15"/><circle cx="9" cy="9" r="1.3"/></svg>
+            <span data-t="agate.act.shots">界面截图</span>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#features"><span data-t="pg.features">功能</span></a>
+          <a class="btn btn-ghost btn-lg" href="https://github.com/BingJian-REMIX/Agate-Android-Git-Explorer" target="_blank" rel="noopener">
+            <span data-t="agate.act.source">源码仓库</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8"/><path d="M9.5 8H16v6.5"/></svg>
+          </a>
+        </div>
+        <div class="prod-credit" data-t="agate.credit">RLRS Studio 出品 · .NET MAUI 10 · LibGit2Sharp · Android arm64-v8a</div>
+      </div>
+      <figure class="prod-shot-frame">
+        <img src="/agate/assets/hero.png" width="1276" height="932" alt="Agate 实机截图：Markdown 预览、仓库文件列表与暗色主题" />
+      </figure>
+    </div>
+    <div class="container">
+      <div class="prod-facts">
+        <div class="prod-fact"><b data-t="agate.fact.1b">0.7</b><span data-t="agate.fact.1s">当前内测版本（versionCode 7）</span></div>
+        <div class="prod-fact"><b data-t="agate.fact.2b">libgit2 1.8.6</b><span data-t="agate.fact.2s">NDK r30 自编原生库，mbedTLS 静态链接，支持 HTTPS 克隆 / 拉取 / 推送</span></div>
+        <div class="prod-fact"><b data-t="agate.fact.3b">6 类</b><span data-t="agate.fact.3s">内置预览：Markdown / 压缩包 / 图片 / SVG / 字体 / 音视频</span></div>
+        <div class="prod-fact"><b data-t="agate.fact.4b">双主题</b><span data-t="agate.fact.4s">亮 / 暗主题跟随系统切换</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-sec" id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">FEATURES</span>
+        <h2 data-t="agate.feats.h">手机上也能把 Git 仓库看明白、改顺手</h2>
+      </div>
+      <div class="prod-feats">
+        <div class="pcard">
+          <span class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="6" r="2.2"/><circle cx="6.5" cy="18" r="2.2"/><circle cx="17.5" cy="12" r="2.2"/><path d="M6.5 8.2v7.6M6.5 12h8.8"/></svg></span>
+          <h3 data-t="agate.f1.t">Git 状态一眼可见，抽屉里直接提交</h3>
+          <p data-t="agate.f1.d">文件列表直接标注 M / U / D 状态徽标和当前分支，右下 Git 按钮角标显示未提交数。点开是「工作区变更」抽屉：勾选即 stage，填好 Commit message 一次 Commit &amp; Push，底部一排拉取 / 推送 / 操作…。</p>
+          <div class="ptags"><span data-t="agate.f1.g">状态徽标 M/U/D · 勾选即 stage · Commit &amp; Push</span></div>
+        </div>
+        <div class="pcard">
+          <span class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10"/><path d="M8 10.5 12 14.5l4-4"/><path d="M4.5 19.5h15"/></svg></span>
+          <h3 data-t="agate.f2.t">克隆、拉取推送与 rebase 现场</h3>
+          <p data-t="agate.f2.d">「更多 → 克隆仓库」输入 HTTPS 地址即可克隆，进度显示在顶栏；拉取可选 rebase 或 merge，推送、丢弃改动、撤销上次提交都在同一页；rebase 冲突时可以继续或中止；分支可切换、新建、删除，切到远端分支会自动建同名本地分支并设上游。</p>
+          <div class="ptags"><span data-t="agate.f2.g">HTTPS 克隆 · rebase / merge · 分支管理</span></div>
+        </div>
+        <div class="pcard">
+          <span class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.6V12l3 1.8"/></svg></span>
+          <h3 data-t="agate.f3.t">提交历史与单次提交 Diff</h3>
+          <p data-t="agate.f3.d">完整提交历史每批 60 条、滚到底自动续取，HEAD 与分支标记清楚；点开某次提交看它改了哪些文件，再点文件看这次提交对它的 diff，不用切到电脑上开终端。</p>
+          <div class="ptags"><span data-t="agate.f3.g">分页续取 · 提交详情 · 单文件 diff</span></div>
+        </div>
+        <div class="pcard">
+          <span class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h7l1.8 2H20v9H4z"/><path d="M4 7.5v-1h6"/><path d="M12 12.2v4.6M9.7 14.5h4.6"/></svg></span>
+          <h3 data-t="agate.f4.t">压缩包不解压直接翻</h3>
+          <p data-t="agate.f4.d">ZIP 等压缩包在应用内逐层展开，直接点里面的文件预览；压缩包内没有后缀的文件会优先按压缩格式继续展开；也能把外部文件加进压缩包。遇到内置预览不识别的后缀，直接唤起系统原生应用选择器。</p>
+          <div class="ptags"><span data-t="agate.f4.g">多层目录 · 添加文件 · 系统打开方式</span></div>
+        </div>
+        <div class="pcard">
+          <span class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 4.5h9L19 9v10.5H5.5z"/><path d="M14.5 4.5V9H19"/><path d="M8.5 13h7M8.5 16.2h4.6"/></svg></span>
+          <h3 data-t="agate.f5.t">Markdown 与多格式预览</h3>
+          <p data-t="agate.f5.d">编辑器支持源码 / Markdown 预览切换、缩放与保存；图片查看左右滑动切换、双指缩放；SVG、字体、音频、视频与代码各有预览页，不必再装一堆看图看文档的 App。</p>
+          <div class="ptags"><span data-t="agate.f5.g">源码 / 预览 · 缩放 · 图片 / 字体 / 媒体</span></div>
+        </div>
+        <div class="pcard">
+          <span class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 4.5 6.5v5.2c0 4.4 3.1 7.4 7.5 8.8 4.4-1.4 7.5-4.4 7.5-8.8V6.5z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.4"/></svg></span>
+          <h3 data-t="agate.f6.t">文件整理与防呆</h3>
+          <p data-t="agate.f6.d">长按进入多选，复制、移动、删除、重命名、压缩一键到位；同名冲突自动追加 (n) 不覆盖。.git 目录与系统级隐藏目录不允许被多选操作或覆盖，直接拦截并弹窗提示；复制 / 移动走应用内剪贴板，FAB 自动上移让位。</p>
+          <div class="ptags"><span data-t="agate.f6.g">多选操作 · 同名不覆盖 · .git 保护</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-sec alt" id="shots">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">SCREENSHOTS</span>
+        <h2 data-t="agate.shots.h">真机实拍</h2>
+        <p data-t="agate.shots.note">以下截图均取自 Android 真机（1220 × 2712），未做界面拼贴或重绘。</p>
+      </div>
+      <div class="phone-grid">
+        <figure class="phone">
+          <div class="scr"><img src="/agate/assets/g-files.jpg" width="610" height="1356" loading="lazy" alt="仓库文件列表与 Git 状态徽标" /></div>
+          <figcaption data-t="agate.s1.cap">仓库文件列表：M / U / D 状态徽标、当前分支，Git 按钮角标显示 3 个未提交变更。</figcaption>
+        </figure>
+        <figure class="phone">
+          <div class="scr"><img src="/agate/assets/g-md.jpg" width="610" height="1356" loading="lazy" alt="README.md 渲染预览" /></div>
+          <figcaption data-t="agate.s2.cap">编辑器内直接渲染 README.md，可缩放、切回源码与保存。</figcaption>
+        </figure>
+        <figure class="phone">
+          <div class="scr"><img src="/agate/assets/g-history.jpg" width="610" height="1356" loading="lazy" alt="提交历史列表" /></div>
+          <figcaption data-t="agate.s3.cap">提交历史：分支、条数、HEAD 标记，滚到底自动续取。</figcaption>
+        </figure>
+        <figure class="phone">
+          <div class="scr"><img src="/agate/assets/g-sheet.jpg" width="610" height="1356" loading="lazy" alt="工作区变更抽屉" /></div>
+          <figcaption data-t="agate.s4.cap">工作区变更抽屉：勾选即 stage，Commit message + Commit &amp; Push，底部拉取 / 推送 / 操作。</figcaption>
+        </figure>
+        <figure class="phone">
+          <div class="scr"><img src="/agate/assets/g-zip.jpg" width="610" height="1356" loading="lazy" alt="压缩包内目录预览" /></div>
+          <figcaption data-t="agate.s5.cap">压缩包直接展开浏览：目录与文件逐层进入，底部可添加外部文件。</figcaption>
+        </figure>
+        <figure class="phone">
+          <div class="scr"><img src="/agate/assets/g-image.jpg" width="610" height="1356" loading="lazy" alt="图片查看器" /></div>
+          <figcaption data-t="agate.s6.cap">压缩包内图片查看：左右滑动切换、双指缩放。</figcaption>
+        </figure>
+        <figure class="phone">
+          <div class="scr"><img src="/agate/assets/g-dark.jpg" width="610" height="1356" loading="lazy" alt="暗色主题文件列表" /></div>
+          <figcaption data-t="agate.s7.cap">暗色主题：同一界面跟随系统亮 / 暗切换。</figcaption>
+        </figure>
+        <figure class="phone">
+          <div class="scr"><img src="/agate/assets/g-splash.jpg" width="610" height="1356" loading="lazy" alt="AGATE 启动画面" /></div>
+          <figcaption data-t="agate.s8.cap">启动画面：AGATE。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-sec" id="status">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">STATUS</span>
+        <h2 data-t="agate.status.h">内测中，暂未公开发布</h2>
+      </div>
+      <div class="two-col">
+        <div>
+          <ul class="plain-list">
+            <li data-t="agate.status.1">版本 0.7（versionCode 7）正在真机内测，尚未公开发布安装包；本页不提供下载，也请不要安装来路不明的第三方包。</li>
+            <li data-t="agate.status.2">真机（Redmi / Android 15）已验证：status / log / diff / commit / push / fetch / clone（HTTPS）。</li>
+            <li data-t="agate.status.3">首次启动会在应用目录生成演示仓库 test-repo（预置 M / U / D 三种未提交状态）与本地 bare 远端 test-repo-origin.git，离线也能完整走通 Commit &amp; Push。</li>
+            <li data-t="agate.status.4">另含本机文件共享服务（LocalServerService）与多格式预览页；正式发布后会同时提供 CNB Release 与 GitHub Release 下载，并在本页补齐版本号、大小与 SHA256。</li>
+          </ul>
+        </div>
+        <div>
+          <p class="usage-cap" data-t="agate.build.t">从源码构建</p>
+          <pre class="codeblock">cd src
+dotnet build
+dotnet run -f net10.0-windows10.0.19041.0   # 桌面调试
+dotnet build -f net10.0-android              # 出 APK
+# 产物：src/bin/Release/net10.0-android/com.agate.app-Signed.apk</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-sec alt" id="risk">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">RISK</span>
+        <h2 data-t="agate.risk.h">Git 操作会真实改写你的仓库</h2>
+      </div>
+      <div class="notice-warn">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 2.8 19.5h18.4z"/><path d="M12 9.5v4.6"/><path d="M12 17.1h.01"/></svg><span data-t="pg.risk">风险与免责</span></h3>
+        <p><strong data-t="pg.nonpro">非专业人士请勿带着疑问启动软件。</strong></p>
+        <ul>
+          <li data-t="agate.risk.1">Agate 的提交、推送、拉取、分支管理与「丢弃改动」「撤销上次提交」都是真实的 Git 操作；丢弃改动（reset --hard）会直接丢掉未提交的修改且不可恢复，请先在演示仓库或已备份的仓库上熟悉。</li>
+          <li data-t="agate.risk.2">当前为内测版本，不公开分发安装包。从源码自行构建需要 .NET SDK 10、maui workload、Android SDK 与 JDK 17，请自行承担构建与使用风险。</li>
+        </ul>
+        <p data-t="pg.no_warranty">软件按“现状”提供，不附带任何明示或暗示的担保；使用前请自行评估并承担风险。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-sec" id="limits">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">NOTES</span>
+        <h2 data-t="pg.limits.h">已知限制</h2>
+      </div>
+      <ul class="plain-list">
+        <li data-t="agate.limits.1">仅支持 Android arm64-v8a：libgit2 原生库只编了 arm64-v8a，32 位或 x86_64 设备无法运行；Windows 目标仅用于桌面调试。</li>
+        <li data-t="agate.limits.2">内测阶段没有正式安装包与自动更新；APK 使用项目自备的 release 签名。</li>
+        <li data-t="agate.limits.3">HTTPS 依赖随包内置的 Mozilla 根证书（cacert.pem，118 个）注入 libgit2；自签证书或企业内网 CA 的仓库暂未提供自定义 CA 入口。</li>
+        <li data-t="agate.limits.4">Git 能力由 libgit2（1.8.6）提供，不是完整的 git 命令行：子模块、钩子与 Git LFS 等高级工作流请勿依赖；远程操作目前验证的是 HTTPS 克隆 / 拉取 / 推送。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="prod-sec alt" id="requirements">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">REQUIREMENTS</span>
+        <h2 data-t="pg.req.h">运行环境与依赖</h2>
+      </div>
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <tbody>
+            <tr><th>Android</th><td data-t="agate.req.os">7.0+（API 24），arm64-v8a</td></tr>
+            <tr><th>.NET</th><td data-t="agate.req.net">.NET MAUI 10（net10.0-android；Windows 目标仅用于桌面调试）</td></tr>
+            <tr><th>Git</th><td data-t="agate.req.git">LibGit2Sharp 0.32 + libgit2 1.8.6（NDK r30 交叉编译，mbedTLS 2.28.9 静态链接）</td></tr>
+            <tr><th>TLS</th><td data-t="agate.req.tls">首次启动把内置 cacert.pem 写入应用目录并注入 libgit2</td></tr>
+            <tr><th>Build</th><td data-t="agate.req.build">.NET SDK 10、maui-android / maui-windows workload、Android SDK、JDK 17</td></tr>
+            <tr><th>Package</th><td data-t="agate.req.apk">当前内测未公开分发；Release 构建产物 com.agate.app-Signed.apk 约 71.7 MB</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-sec" id="feedback">
+    <div class="container">
+      <div class="fb-box">
+        <div>
+          <h3 data-t="pg.feedback">反馈与问题</h3>
+          <p data-t="pg.fb.desc">遇到问题或有改进建议，请先到 GitHub Issues 提交（优先处理），也可以使用 CNB Issues。提交时请附上版本号、系统版本、复现步骤和完整报错信息。</p>
+        </div>
+        <div class="fb-actions">
+          <a class="btn btn-primary" href="https://github.com/BingJian-REMIX/Agate-Android-Git-Explorer/issues" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><path d="M8 16 16 8"/><path d="M9.5 8H16v6.5"/></svg>
+            <span data-t="pg.fb.gh">GitHub Issues（优先）</span>
+          </a>
+          <a class="btn btn-ghost" href="https://cnb.cool/RLRS-Studio/Agate-Android-Git-Explorer/-/issues" target="_blank" rel="noopener"><span data-t="pg.fb.cnb">CNB Issues</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script src="/js/pages-i18n.js?v=20261220a" charset="utf-8"></script>
+<script src="/js/site-i18n.js?v=20261220a" charset="utf-8"></script>
+<script src="/js/layout.js?v=20261220a" charset="utf-8"></script>
+<script src="/js/seasonal.js?v=20261220a" charset="utf-8"></script>
+<script src="/festival-fx.js?v=20261220a" defer></script>
+</body>
+</html>

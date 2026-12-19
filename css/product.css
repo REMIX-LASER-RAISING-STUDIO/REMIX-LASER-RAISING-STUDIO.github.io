@@ -102,6 +102,7 @@ html[data-theme="light"] .codeblock{background:#141922;color:#d5deec}
 
 /* 两栏布局辅助 */
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.two-col>*{min-width:0}
 
 @media (max-width:900px){
   .prod-hero{padding:36px 0 24px}
@@ -142,3 +143,17 @@ html[data-theme="light"] .codeblock{background:#141922;color:#d5deec}
 
 .dl-note-warn{font-size:13.2px;line-height:1.65;color:#fbbf24;border:1px solid rgba(251,146,60,.35);background:rgba(251,146,60,.08);border-radius:10px;padding:10px 14px;margin:0}
 html[data-theme="light"] .dl-note-warn{color:#a16207;background:rgba(180,120,0,.08);border-color:rgba(180,120,0,.25)}
+
+/* 移动端真机截图画廊（竖向手机截图，/agate/） */
+.phone-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.phone{margin:0;background:var(--card-strong);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.phone:hover{border-color:rgba(245,124,0,.42);transform:translateY(-2px)}
+.phone .scr{padding:14px 14px 0;background:radial-gradient(120% 55% at 50% 0%,rgba(245,124,0,.10),transparent 70%);display:flex;justify-content:center}
+.phone .scr img{display:block;width:100%;height:auto;border-radius:14px 14px 0 0;border:1px solid var(--line);border-bottom:0;background:#0b0e14}
+.phone figcaption{padding:11px 14px 13px;font-size:13px;color:var(--text-2);line-height:1.6}
+html[data-theme="light"] .phone .scr{background:radial-gradient(120% 55% at 50% 0%,rgba(245,124,0,.12),transparent 70%)}
+@media (max-width:900px){
+  .phone-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .phone .scr{padding:10px 10px 0}
+  .phone figcaption{font-size:12.5px;padding:9px 11px 11px}
+}
